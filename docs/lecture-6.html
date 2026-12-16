@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lecture 6: Information theory and statistics · Elements of Information Theory</title>
+<meta name="description" content="Lecture 6 of Elements of Information Theory: notes, quiz and exercises.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.MathJax = {"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"Bern": "\\mathrm{Bern}", "Dcal": "\\mathcal{D}", "EE": "\\mathbb{E}", "P": "\\mathrm{P}", "PP": "\\mathbb{P}", "Pcal": "\\mathcal{P}", "Q": "\\mathrm{Q}", "Tcal": "\\mathcal{T}", "Xcal": "\\mathcal{X}", "cond": "\\,\\vert\\,", "epsilon": "\\varepsilon", "ind": ["\\pmb{1}{\\left\\{#1\\right\\}}", 1], "newword": ["\\textbf{#1}", 1], "rv": ["\\mathrm{#1}", 1]}, "processEscapes": false}, "svg": {"fontCache": "global"}, "options": {"skipHtmlTags": ["script", "noscript", "style", "textarea", "pre", "code"]}};</script>
+<script defer id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<script defer src="assets/site.js"></script>
+<script defer src="https://bit2noisy-telemetry.sheng-yang-e9e.workers.dev/v.js" data-site="it"></script>
+<link rel="stylesheet" href="assets/widgets/l6-sanov.css">
+<script defer src="assets/widgets/l6-sanov.js"></script>
+<link rel="stylesheet" href="assets/widgets/l6-test.css">
+<script defer src="assets/widgets/l6-test.js"></script>
+<link rel="stylesheet" href="assets/widgets/l6-exponents.css">
+<script defer src="assets/widgets/l6-exponents.js"></script>
+<link rel="stylesheet" href="assets/widgets/l6-applications.css">
+<script defer src="assets/widgets/l6-applications.js"></script>
+</head>
+<body>
+<canvas id="bitfield" aria-hidden="true"></canvas>
+<div class="page page-lecture">
+
+<header class="lec-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">&larr; Elements of Information Theory</a></nav>
+    <div class="lecture-box">
+      <div class="lb-top"><span>Elements of Information Theory</span><span>2026–2027</span></div>
+      <h1><span class="lb-n">Lecture 6:</span> Information theory and statistics</h1>
+      <div class="lb-bottom"><span class="lb-lect">Lecturer: <a href="https://l2s.centralesupelec.fr/u/yang-sheng/">Sheng Yang</a></span><span>Wed 16 Dec 2026</span></div>
+    </div>
+    <div class="huff" data-quiet>
+  <p class="huff-bits" aria-hidden="true"><span class="cw cw0" title="I &rarr; 01110">01110</span><span class="cw cw1" title="n &rarr; 000">000</span><span class="cw cw0" title="f &rarr; 10010">10010</span><span class="cw cw1" title="o &rarr; 001">001</span><span class="cw cw0" title="r &rarr; 0110">0110</span><span class="cw cw1" title="m &rarr; 11000">11000</span><span class="cw cw0" title="a &rarr; 1110">1110</span><span class="cw cw1" title="t &rarr; 101">101</span><span class="cw cw0" title="i &rarr; 1111">1111</span><span class="cw cw1" title="o &rarr; 001">001</span><span class="cw cw0" title="n &rarr; 000">000</span><span class="cw cw1" title="space &rarr; 1101">1101</span><span class="cw cw0" title="t &rarr; 101">101</span><span class="cw cw1" title="h &rarr; 10011">10011</span><span class="cw cw0" title="e &rarr; 10001">10001</span><span class="cw cw1" title="o &rarr; 001">001</span><span class="cw cw0" title="r &rarr; 0110">0110</span><span class="cw cw1" title="y &rarr; 11001">11001</span><span class="cw cw0" title="space &rarr; 1101">1101</span><span class="cw cw1" title="a &rarr; 1110">1110</span><span class="cw cw0" title="n &rarr; 000">000</span><span class="cw cw1" title="d &rarr; 10000">10000</span><span class="cw cw0" title="space &rarr; 1101">1101</span><span class="cw cw1" title="s &rarr; 010">010</span><span class="cw cw0" title="t &rarr; 101">101</span><span class="cw cw1" title="a &rarr; 1110">1110</span><span class="cw cw0" title="t &rarr; 101">101</span><span class="cw cw1" title="i &rarr; 1111">1111</span><span class="cw cw0" title="s &rarr; 010">010</span><span class="cw cw1" title="t &rarr; 101">101</span><span class="cw cw0" title="i &rarr; 1111">1111</span><span class="cw cw1" title="c &rarr; 01111">01111</span><span class="cw cw0" title="s &rarr; 010">010</span></p>
+  <p class="huff-cap">The title above, Huffman-coded from its own letter frequencies: 126 bits, 3.82 bits per character (entropy 3.77). Alternate shading separates the codewords.</p>
+</div>
+    <nav class="jump" aria-label="On this page" data-quiet><a href="#notes">Notes</a><a href="#quiz">Quiz <span class="count">22</span></a><a href="#exercises">Exercises <span class="count">10</span></a></nav>
+  </div>
+</header>
+<div class="sheet-wrap wrap"><main class="sheet">
+<section class="block" id="notes" aria-labelledby="notes-h">
+  <div class="block-head"><h2 id="notes-h">Lecture notes</h2></div>
+  <div class="summary cn-summary"><h3 class="minor">Summary</h3><ul class="tex-list"><li>Sanov’s theorem: for \(\rv{X}^n\sim\P^n\) and a set \(E\) of distributions, \(\P^n(\hat{\P}_{\rv{X}^n}\in E)\le(n+1)^{M-1}2^{-n\inf_{\Q\in E}D(\Q\|\P)}\) for every \(n\), and \(\P^n(\hat{\P}_{\rv{X}^n}\in E)\doteq2^{-n\inf_{\Q\in E}D(\Q\|\P)}\) if every point of \(E\) is a limit of interior points. The exponent is \(D(\Q^*\|\P)\), where \(\Q^*\) is a point of the closure of \(E\) closest to \(\P\), in \(E\) or not.</li><li>For \(E = \{\Q:\ \EE_\Q[g(\rv{X})]\ge t\}\), with \(\EE_\P[g(\rv{X})] &lt; t &lt; \max g\), the closest point is the tilted distribution \(\Q^*(a) = \P(a)2^{\lambda^*g(a)}/Z(\lambda^*)\), where \(\lambda^* &gt; 0\) is such that \(\EE_{\Q^*}[g(\rv{X})] = t\), and the exponent is \(\lambda^*t-\log Z(\lambda^*) = \max_{\lambda\ge0}\{\lambda t-\log Z(\lambda)\}\). This follows from the identity \(D(\Q\|\P) = D(\Q\|\Q_\lambda)+\lambda\EE_\Q[g(\rv{X})]-\log Z(\lambda)\). Given the event, the samples look like samples of \(\Q^*\). A fair die has an average of at least \(4\) with a probability \(\doteq2^{-0.0624\,n}\).</li><li>A test of \(H_0:\P_0\) against \(H_1:\P_1\) is a region \(\Dcal\subseteq\Xcal^n\), with the error probabilities \(\alpha = \P_0^n(\Dcal^c)\) (false alarm) and \(\beta = \P_1^n(\Dcal)\) (missed detection). The normalized log-likelihood ratio is \(\ell(x^n) = \frac1n\log\frac{\P_0^n(x^n)}{\P_1^n(x^n)} = D(\hat{\P}_{x^n}\|\P_1)-D(\hat{\P}_{x^n}\|\P_0)\).</li><li>Neyman–Pearson lemma: the likelihood ratio test \(\Dcal_\tau = \{\ell(x^n) &gt; t\}\), \(\tau = 2^{nt}\), minimizes \(\alpha+\tau\beta\). No test improves on both of its error probabilities; with priors, it is the maximum a posteriori rule.</li><li>Chernoff–Stein lemma: if \(\alpha\le\epsilon\), the best \(\beta\) is \(\doteq2^{-nD(\P_0\|\P_1)}\), for every \(\epsilon\in(0,1)\).</li><li>If both errors decay exponentially, the best pairs of exponents are \(r_\alpha = D(\P_\lambda\|\P_0)\) and \(r_\beta = D(\P_\lambda\|\P_1)\), for \(\lambda\in(0,1)\) and \(\P_\lambda\propto\P_0^{1-\lambda}\P_1^{\lambda}\), reached by the likelihood ratio tests. The Bayesian error probability is \(\doteq2^{-nC(\P_0,\P_1)}\), where the Chernoff information is \(C(\P_0,\P_1) = -\min_{0\le\lambda\le1}\log\sum_a\P_0(a)^{1-\lambda}\P_1(a)^{\lambda}\).</li></ul></div>
+  <div class="files"><a class="file-btn" href="notes/lecture-6-class-notes.pdf"><span class="file-kind">PDF</span><span class="file-name">Class notes</span><span class="file-size">358 KB</span></a></div>
+  <h3 class="minor">Contents</h3><ol class="outline outline-links"><li class="o-l1"><span class="o-num">6.1</span> <a href="#cn-6-1">Large deviations and Sanov’s theorem</a></li><li class="o-l1"><span class="o-num">6.2</span> <a href="#cn-6-2">Computing the exponent: the tilted distribution</a></li><li class="o-l1"><span class="o-num">6.3</span> <a href="#cn-6-3">Binary hypothesis testing</a></li><li class="o-l1"><span class="o-num">6.4</span> <a href="#cn-6-4">The Neyman–Pearson lemma</a></li><li class="o-l1"><span class="o-num">6.5</span> <a href="#cn-6-5">Stein’s regime: one error probability is fixed</a></li><li class="o-l1"><span class="o-num">6.6</span> <a href="#cn-6-6">Chernoff’s regime: both errors decay exponentially</a></li></ol>
+  <div class="cnotes"><h3 class="cn-h cn-l1" id="cn-6-1"><span class="cn-num">6.1</span> Large deviations and Sanov’s theorem</h3>
+<p>In Lecture 2, the type \(\hat{\P}_{\rv{X}^n}\) of an i.i.d. sequence \(\rv{X}^n\sim\P^n\) was shown to be close to \(\P\) with a probability tending to \(1\). This lecture asks the opposite question: how small is the probability that the type falls in a set \(E\) of distributions away from \(\P\)? Such an event is a <strong class="newword">large deviation</strong>. The answer, Sanov’s theorem, is that this probability decays exponentially in \(n\), as \(2^{-nD(\Q^*\|\P)}\), where \(\Q^*\) is the point of \(E\), or of its closure, closest to \(\P\) in divergence. The same computation then gives the best error probabilities when one must decide, from \(n\) samples, between two distributions \(\P_0\) and \(\P_1\) (Sections 6.3 to 6.6): divergences are error exponents.</p>
+<p><em>Question.</em> A fair die is thrown \(n\) times. What is the probability that the average of the \(n\) outcomes is at least \(4\)? The mean is \(3.5\), so this probability tends to \(0\) by the law of large numbers, and the central limit theorem describes deviations of order \(\frac{1}{\sqrt{n}}\) only. Answer in Section 6.2: it decays as \(2^{-0.0624\,n}\) (about \(10^{-20}\) for \(n = 1000\)); and, given this unlikely event, the die looks loaded in a precise way.</p>
+<h4 class="tex-h">Setting.</h4>
+<p>Let \(\Xcal = \{a_1,\ldots,a_M\}\) be a finite alphabet, \(\P\in\Pcal(\Xcal)\) the distribution of the source, and \(\rv{X}^n\sim\P^n\). Throughout this lecture, \(\P(a) &gt; 0\) for all \(a\in\Xcal\): a letter of probability \(0\) never occurs and can be removed from the alphabet. Recall from Lecture 2, with \(\P\) as the source:</p>
+<div class="tex-center"><div class="cn-box"><div class="tex-block"><p><strong>Recall (method of types).</strong> There are \(K_{n,M} = \binom{n+M-1}{M-1}\le(n+1)^{M-1}\) types in \(\Pcal_n\). For every type \(\hat{\P}\in\Pcal_n\) and every sequence \(x^n\in\Tcal^{(n)}(\hat{\P})\),</p>
+<div class="math-display">\[\begin{aligned}
+    \P^n(x^n) &amp;= 2^{-nH(\hat{\P}\|\P)} = 2^{-n(H(\hat{\P})+D(\hat{\P}\|\P))}, \\
+    K_{n,M}^{-1}\,2^{nH(\hat{\P})} &amp;\le |\Tcal^{(n)}(\hat{\P})| \le 2^{nH(\hat{\P})}, \\
+    K_{n,M}^{-1}\,2^{-nD(\hat{\P}\|\P)} &amp;\le \P^n\bigl(\Tcal^{(n)}(\hat{\P})\bigr)
+      \le 2^{-nD(\hat{\P}\|\P)}.
+  \end{aligned}\]</div></div></div></div>
+<p>By the last line, a type class has the probability \(2^{-nD(\hat{\P}\|\P)}\), up to a factor that is only polynomial in \(n\). Such a factor does not change the rate of an exponential decay, and this lecture ignores it: for two positive sequences, we write \(a_n\doteq b_n\) if \(\lim_{n\to\infty}\frac1n\log\frac{a_n}{b_n} = 0\), and say that the sequences are <strong class="newword">equal to first order in the exponent</strong>. So \(a_n\doteq2^{-nr}\) means \(-\frac1n\log a_n\to r\), and \(r\) is the <strong class="newword">exponent</strong> of \(a_n\). For example, \(K_{n,M}\doteq1\) and \((n+1)^{M-1}\,2^{-nr}\doteq2^{-nr}\): polynomial factors do not count.</p>
+<h4 class="tex-h">The event.</h4>
+<p>Let \(E\subseteq\Pcal(\Xcal)\) be a set of distributions. The event \(\{\hat{\P}_{\rv{X}^n}\in E\}\) is a union of type classes, so</p>
+<div class="math-display">\[\P^n\bigl(\hat{\P}_{\rv{X}^n}\in E\bigr)
+  = \sum_{\hat{\P}\in E\cap\Pcal_n}\P^n\bigl(\Tcal^{(n)}(\hat{\P})\bigr).\]</div>
+<p>There are at most \(K_{n,M}\) terms, each of them about \(2^{-nD(\hat{\P}\|\P)}\): on the exponential scale, the sum is its largest term, that of the type of \(E\) closest to \(\P\). Its exponent is</p>
+<div class="math-display">\[f_n := \min_{\hat{\P}\in E\cap\Pcal_n}D(\hat{\P}\|\P),\]</div>
+<p>with \(f_n := \infty\) if \(E\) contains no type of \(\Pcal_n\), and \(2^{-\infty} := 0\).</p>
+<div class="tex-center"><figure class="tikz"><img src="figures/lecture-6-81ea24dfec91ccc73172.svg" alt="Figure 1 of the notes" style="width:517px"></figure></div>
+<p>The picture shows the simplex \(\Pcal(\Xcal)\) for \(M = 3\): each vertex \(a_i\) is the point mass at \(a_i\), and \(\Q\) is the barycenter of the vertices with the weights \(\Q(a_i)\). The example is a three-sided die with the faces \(1,2,3\): \(\P\) is uniform (the center), and \(E := \{\Q:\ \EE_\Q[\rv{X}]\ge2.4\}\). Here \(f_{10}\) is the smallest divergence among the black dots. The level curve of \(D(\,\cdot\,\|\P)\) through \(\Q^*\) touches \(E\) at \(\Q^*\) only, and \(D(\Q^*\|\P)\approx0.179\) bit.</p>
+<h4 class="tex-h">From the types to the set.</h4>
+<p>The exponent \(f_n\) still depends on \(n\), through the types. Since they are points of \(E\),</p>
+<div class="math-display">\[f_n\ \ge\ D_E := \inf_{\Q\in E}D(\Q\|\P).\]</div>
+<p>As \(n\) grows, the types fill the simplex, so we expect that \(f_n\to D_E\). Two things are needed.</p>
+<p><em>Continuity.</em> A type close to a point \(\Q\) of \(E\) must have a divergence close to \(D(\Q\|\P)\). Since \(\P(a) &gt; 0\), the map \(\Q\mapsto D(\Q\|\P)\) is finite and continuous on \(\Pcal(\Xcal)\): with the cross-entropy of Lecture 1,</p>
+<div class="math-display">\[D(\Q\|\P) = H(\Q\|\P) - H(\Q)
+  = -\sum_{a\in\Xcal}\Q(a)\log\P(a) + \sum_{a\in\Xcal}\Q(a)\log\Q(a),\]</div>
+<p>two sums of \(M\) continuous functions of \(\Q\): the terms of the first one are linear in \(\Q\), with finite coefficients, and \(x\mapsto x\log x\) is continuous on \([0,1]\), also at \(0\) (with \(x = 2^{-y}\), \(x\log x = -y\,2^{-y}\to0\) as \(y\to\infty\), which is why \(0\log0 := 0\)). This uses that \(\Xcal\) is finite: on an infinite alphabet, \(D(\,\cdot\,\|\P)\) is not continuous (see the remarks below). By continuity, the infimum \(D_E\) is the minimum of \(D(\,\cdot\,\|\P)\) over the closure \(\bar{E}\) of \(E\), a compact set: \(D_E = D(\Q^*\|\P)\) for some \(\Q^*\in\bar{E}\), a point of \(\bar{E}\) closest to \(\P\), which is in \(E\) if \(E\) is closed, but not always.</p>
+<p><em>Interior points.</em> The set \(E\) must contain types close to its points. A set such as \(E = \{\Q_0\}\), where \(\Q_0\) has an irrational entry, contains no type at all. A distribution \(\Q\) is an <strong class="newword">interior point</strong> of \(E\) if, for some \(\rho &gt; 0\), every \(\Q'\in\Pcal(\Xcal)\) with \(|\Q'(a)-\Q(a)| &lt; \rho\) for all \(a\in\Xcal\) belongs to \(E\): the types close enough to \(\Q\) are then in \(E\).</p>
+<div class="tex-center"><div class="cn-box"><div class="tex-block"><p><strong>Sanov’s theorem.</strong> Let \(\rv{X}^n\sim\P^n\) and \(E\subseteq\Pcal(\Xcal)\), \(E\ne\emptyset\).</p>
+<ol class="tex-list enum-decimal enum-dot"><li><p>For every \(n\),</p>
+<div class="math-display">\[K_{n,M}^{-1}\,2^{-nf_n}\le\P^n\bigl(\hat{\P}_{\rv{X}^n}\in E\bigr)
+        \le K_{n,M}\,2^{-nf_n}\le(n+1)^{M-1}\,2^{-nD_E}.\]</div></li><li><p>If every point of \(E\) is a limit of interior points of \(E\), then \(f_n\to D_E\), and</p>
+<div class="math-display">\[\lim_{n\to\infty}-\frac1n\log\P^n\bigl(\hat{\P}_{\rv{X}^n}\in E\bigr)
+        = \inf_{\Q\in E}D(\Q\|\P),\]</div>
+<p>i.e., \(\P^n\bigl(\hat{\P}_{\rv{X}^n}\in E\bigr)\doteq2^{-nD(\Q^*\|\P)}\), where \(\Q^*\) is a point of the closure of \(E\) closest to \(\P\), in \(E\) or not.</p></li></ol></div></div></div>
+<div class="tex-proof"><em>Proof.</em> <p><em>1.</em> Each term of the sum is at most \(2^{-nD(\hat{\P}\|\P)}\le2^{-nf_n}\), and there are at most \(K_{n,M}\) terms: this is the upper bound. Keeping only the term of a type that attains \(f_n\) gives the lower bound \(K_{n,M}^{-1}2^{-nf_n}\). Finally, \(f_n\ge D_E\), since \(E\cap\Pcal_n\subseteq E\).</p>
+<p><em>2.</em> By item 1, \(\bigl|-\frac1n\log\P^n(\hat{\P}_{\rv{X}^n}\in E)-f_n\bigr|\le\frac{\log K_{n,M}}{n} \le\frac{(M-1)\log(n+1)}{n}\to0\), so it suffices to show that \(f_n\to D_E\). We know that \(f_n\ge D_E\). Conversely, let \(\epsilon &gt; 0\). Some \(\Q_1\in E\) has \(D(\Q_1\|\P)\le D_E+\epsilon\). Since \(\Q_1\) is a limit of interior points and \(D(\,\cdot\,\|\P)\) is continuous, some interior point \(\Q_2\) of \(E\) has \(D(\Q_2\|\P)\le D_E+2\epsilon\); let \(\rho\) be its radius. Rounding each \(n\Q_2(a)\) up or down gives a type \(\hat{\P}_n\in\Pcal_n\) with \(|\hat{\P}_n(a)-\Q_2(a)| &lt; \frac1n\) for all \(a\) (Lecture 2). For \(n\ge\frac1\rho\), this type is in \(E\), so \(f_n\le D(\hat{\P}_n\|\P)\), which tends to \(D(\Q_2\|\P)\) by continuity. Hence \(\limsup_nf_n\le D_E+2\epsilon\) for every \(\epsilon &gt; 0\).</p></div>
+<h4 class="tex-h">Remarks.</h4>
+<ul class="tex-list"><li><em>The closest point.</em> The open set \(\{\Q:\ \EE_\Q[\rv{X}] &gt; 2.4\}\) does not contain the point \(\Q^*\) of the picture, which is the point of its closure closest to \(\P\), and its exponent is still \(D(\Q^*\|\P)\). If \(E\) is convex, so is \(\bar{E}\), and \(\Q^*\) is unique, since \(\Q\mapsto D(\Q\|\P)\) is strictly convex. The probability of the event is governed by its most likely type: <em>an unlikely event happens in the least unlikely way</em>.</li><li><em>Law of large numbers.</em> If \(\P\notin\bar{E}\), then \(D_E = D(\Q^*\|\P) &gt; 0\), and item 1 shows that the probability that the type falls in \(E\) is exponentially small. This holds for every set \(E\) and every \(n\).</li><li><em>Interior points.</em> Open sets, closures of open sets, and the half-spaces of Section 6.2 satisfy the assumption of item 2. It cannot be dropped: for \(E = \{\Q_0\}\) as above, \(\P^n(\hat{\P}_{\rv{X}^n}\in E) = 0\) for all \(n\), although \(D_E = D(\Q_0\|\P) &lt; \infty\).</li><li><em>Polynomial factors.</em> The theorem gives the exponent, not the probability: the two bounds of item 1 differ by the factor \(K_{n,M}^2\). Problem 1 compares them with the exact value for a coin.</li><li><em>General alphabets.</em> The proof uses the finite alphabet twice: for the types, and for the continuity of \(D(\,\cdot\,\|\P)\), which fails on infinite alphabets. On \(\Xcal = \{0,1,2,\ldots\}\) with \(\P(k) = 2^{-(k+1)}\), let \(\Q_m\) put the mass \(1-\frac1m\) on \(0\) and \(\frac1m\) on \(m^2\). As \(m\to\infty\), \(\Q_m\) tends to the point mass at \(0\) (they differ by at most \(\frac1m\) at every letter), whose divergence from \(\P\) is \(1\) bit, but \(D(\Q_m\|\P) = m+1-H_2(\frac1m)\to\infty\). In general, \(D(\,\cdot\,\|\P)\) is only lower semicontinuous, and Sanov’s theorem says that the limit points of \(-\frac1n\log\P^n(\hat{\P}_{\rv{X}^n}\in E)\) lie between the infima of \(D(\,\cdot\,\|\P)\) over the closure and over the interior of \(E\), for the convergence in distribution (admitted).</li></ul>
+<h3 class="cn-h cn-l1" id="cn-6-2"><span class="cn-num">6.2</span> Computing the exponent: the tilted distribution</h3>
+<p>The most common sets \(E\) are defined by an average. Let \(g:\Xcal\to\mathbb{R}\) be a function and \(t\in\mathbb{R}\) a threshold. Since \(\frac1n\sum_{i=1}^ng(x_i) = \EE_{\hat{\P}_{x^n}}[g(\rv{X})]\),</p>
+<div class="math-display">\[\Bigl\{\frac1n\sum_{i=1}^ng(\rv{X}_i)\ge t\Bigr\} = \bigl\{\hat{\P}_{\rv{X}^n}\in E\bigr\}
+  \qquad\text{with}\qquad
+  E := \bigl\{\Q\in\Pcal(\Xcal):\ \EE_\Q[g(\rv{X})]\ge t\bigr\},\]</div>
+<p>a half-space of the simplex: \(\EE_\Q[g(\rv{X})] = \sum_a\Q(a)g(a)\) is linear in \(\Q\), so \(E\) is the part of \(\Pcal(\Xcal)\) on one side of the hyperplane \(\EE_\Q[g(\rv{X})] = t\). For the die, \(g(x) = x\) and \(t = 4\). By Sanov’s theorem, whose assumption is checked in the proof below, the exponent of this event is the minimum of \(D(\Q\|\P)\) under the constraint \(\EE_\Q[g(\rv{X})]\ge t\). The case of interest is \(\EE_\P[g(\rv{X})] &lt; t\): then \(\P\notin E\), and the event is a large deviation.</p>
+<h4 class="tex-h">Guessing the minimizer</h4>
+<p>(board). Since \(\P\notin E\), the closest point is on the boundary of \(E\), the hyperplane \(\EE_\Q[g(\rv{X})] = t\): from any other point \(\Q\) of \(E\), the segment toward \(\P\) meets the hyperplane at a point of \(E\) closer to \(\P\), since \(D\bigl((1-s)\Q+s\P\,\|\,\P\bigr)\le(1-s)D(\Q\|\P)\) by convexity (Lecture 1). So we minimize \(\sum_a\Q(a)\log\frac{\Q(a)}{\P(a)}\) with Lagrange multipliers for the two constraints \(\sum_a\Q(a)g(a) = t\) and \(\sum_a\Q(a) = 1\): setting the derivative with respect to \(\Q(a)\) to \(0\) gives \(\log\frac{\Q(a)}{\P(a)} = \lambda g(a)+c\) for two constants \(\lambda\) and \(c\), i.e., \(\Q(a) = \P(a)\,2^{\lambda g(a)}\) up to a normalization. So the candidates form a family with one parameter: for \(\lambda\in\mathbb{R}\), the <strong class="newword">tilted distribution</strong> \(\Q_\lambda\) is</p>
+<div class="math-display">\[\boxed{\ \Q_\lambda(a) := \frac{\P(a)\,2^{\lambda g(a)}}{Z(\lambda)},
+  \qquad Z(\lambda) := \sum_{a\in\Xcal}\P(a)\,2^{\lambda g(a)}
+  = \EE_\P\bigl[2^{\lambda g(\rv{X})}\bigr].\ }\]</div>
+<div class="tex-center"><figure class="tikz"><img src="figures/lecture-6-719a48c68d0601c49fb4.svg" alt="Figure 2 of the notes" style="width:499px"></figure></div>
+<p>As \(\lambda\) varies, \(\Q_\lambda\) moves on a curve through \(\Q_0 = \P\): a positive \(\lambda\) moves the probability toward the letters with a large \(g\), and the average \(\EE_{\Q_\lambda}[g(\rv{X})]\) increases with \(\lambda\) (Problem 2), from \(\EE_\P[g(\rv{X})]\) to \(g_{\max} := \max_{a\in\Xcal}g(a)\) as \(\lambda\to\infty\). The picture shows this curve for the three-sided die of Section 6.1 (\(g(x) = x\), \(t = 2.4\)): it ends at the vertex \(a_3\), the point mass at the letter with the largest \(g\), crosses each hyperplane \(\EE_\Q[g(\rv{X})] = \text{constant}\) once, and enters \(E\) at the point \(\Q_{\lambda^*}\) where the average is \(t\). This point is indeed the closest one, and the proof needs no calculus, only an identity.</p>
+<div class="tex-center"><div class="cn-box"><div class="tex-block"><p><strong>Exponent under a linear constraint.</strong></p>
+<ol class="tex-list enum-decimal enum-dot"><li><p><em>Tilting identity.</em> For every \(\Q\in\Pcal(\Xcal)\) and every \(\lambda\in\mathbb{R}\),</p>
+<div class="math-display">\[D(\Q\|\P) = D(\Q\|\Q_\lambda)+\lambda\,\EE_\Q[g(\rv{X})]-\log Z(\lambda).\]</div>
+<p>Hence, if \(\lambda\ge0\), then for every \(\Q\in E\),</p>
+<div class="math-display">\[D(\Q\|\P)\ge D(\Q\|\Q_\lambda)+\lambda t-\log Z(\lambda)\ge\lambda t-\log Z(\lambda).\]</div></li><li><p><em>Minimizer.</em> If \(\lambda^*\ge0\) satisfies \(\EE_{\Q_{\lambda^*}}[g(\rv{X})] = t\), then \(\Q^* := \Q_{\lambda^*}\) satisfies the <strong class="newword">Pythagorean inequality</strong></p>
+<div class="math-display">\[D(\Q\|\P)\ge D(\Q\|\Q^*)+D(\Q^*\|\P)\qquad\text{for every }\Q\in E.\]</div>
+<p>So \(\Q^*\) is the unique minimizer of \(D(\Q\|\P)\) over \(E\), and</p>
+<div class="math-display">\[\min_{\Q\in E}D(\Q\|\P) = D(\Q^*\|\P) = \lambda^*t-\log Z(\lambda^*)
+        = \max_{\lambda\ge0}\bigl\{\lambda t-\log Z(\lambda)\bigr\}.\]</div></li><li><p><em>Existence.</em> If \(\EE_\P[g(\rv{X})] &lt; t &lt; g_{\max}\), there is exactly one such \(\lambda^*\), and \(\lambda^* &gt; 0\). Then</p>
+<div class="math-display">\[\P^n\Bigl(\frac1n\sum_{i=1}^ng(\rv{X}_i)\ge t\Bigr)
+        \doteq2^{-n(\lambda^*t-\log Z(\lambda^*))},\]</div>
+<p>and the same holds for the event \(\bigl\{\frac1n\sum_{i=1}^ng(\rv{X}_i) &gt; t\bigr\}\).</p></li></ol></div></div></div>
+<div class="tex-proof"><em>Proof.</em> <p><em>1.</em> For every \(a\in\Xcal\), \(\log\frac{\Q(a)}{\P(a)} = \log\frac{\Q(a)}{\Q_\lambda(a)}+\log\frac{\Q_\lambda(a)}{\P(a)} = \log\frac{\Q(a)}{\Q_\lambda(a)}+\lambda g(a)-\log Z(\lambda)\). Take the expectation under \(\Q\). If \(\lambda\ge0\) and \(\Q\in E\), then \(D(\Q\|\Q_\lambda)\ge0\) and \(\lambda\,\EE_\Q[g(\rv{X})]\ge\lambda t\).</p>
+<p><em>2.</em> Let \(\Q\in E\). Item 1 with \(\lambda = \lambda^*\ge0\) gives \(D(\Q\|\P)\ge D(\Q\|\Q^*)+\lambda^*t-\log Z(\lambda^*)\), and for \(\Q = \Q^*\), the identity reads \(D(\Q^*\|\P) = \lambda^*t-\log Z(\lambda^*)\), because \(\EE_{\Q^*}[g(\rv{X})] = t\). This proves the inequality, and \(D(\Q\|\P)\ge D(\Q^*\|\P)\) with equality if and only if \(D(\Q\|\Q^*) = 0\), i.e., \(\Q = \Q^*\). Finally, item 1 with \(\Q = \Q^*\in E\) gives \(D(\Q^*\|\P)\ge\lambda t-\log Z(\lambda)\) for every \(\lambda\ge0\), with equality for \(\lambda = \lambda^*\).</p>
+<p><em>3.</em> The function \(m(\lambda) := \EE_{\Q_\lambda}[g(\rv{X})]\) is continuous, and \(m(0) = \EE_\P[g(\rv{X})] &lt; t\). As \(\lambda\to\infty\), \(\Q_\lambda(a) = \P(a)2^{-\lambda(g_{\max}-g(a))}/\sum_b\P(b)2^{-\lambda(g_{\max}-g(b))}\) tends to \(0\) if \(g(a) &lt; g_{\max}\), so \(m(\lambda)\to g_{\max} &gt; t\). By the intermediate value theorem, \(m(\lambda^*) = t\) for some \(\lambda^* &gt; 0\). If \(\lambda_1,\lambda_2\ge0\) both satisfy the condition, then \(\Q_{\lambda_1} = \Q_{\lambda_2}\) by the uniqueness of the minimizer, so \(2^{(\lambda_1-\lambda_2)g(a)} = Z(\lambda_1)/Z(\lambda_2)\) for all \(a\), and \(\lambda_1 = \lambda_2\) because \(g\) is not constant. (In fact, \(m\) is increasing: Problem 2.)</p>
+<p>The set \(E\) satisfies the assumption of Sanov’s theorem: the points with \(\EE_\Q[g(\rv{X})] &gt; t\) are interior points of \(E\), and every \(\Q\in E\) is the limit, as \(s\to0\), of the mixtures \((1-s)\Q+s\,\Q_{\max}\), where \(\Q_{\max}\) is the point mass at a letter with \(g(a) = g_{\max}\), which satisfy \(\EE[g(\rv{X})]\ge(1-s)t+s\,g_{\max} &gt; t\). For the same reason, the open set \(\{\Q:\ \EE_\Q[g(\rv{X})] &gt; t\}\) has the same infimum \(D(\Q^*\|\P)\), and it satisfies the assumption.</p></div>
+<h4 class="tex-h">Remarks.</h4>
+<ul class="tex-list"><li><p><em>Why “Pythagorean”?</em> The tilting identity with \(\lambda = \lambda^*\), minus the same identity for \(\Q = \Q^*\), gives, for every \(\Q\in\Pcal(\Xcal)\),</p>
+<div class="math-display">\[D(\Q\|\P) = D(\Q\|\Q^*)+D(\Q^*\|\P)+\lambda^*\bigl(\EE_\Q[g(\rv{X})]-t\bigr).\]</div>
+<p>Read \(D\) as a squared distance and \(\Q^*\) as the projection of \(\P\) onto the half-space \(E\). On the hyperplane \(\EE_\Q[g(\rv{X})] = t\), the last term vanishes: this is Pythagoras’ theorem, \(\|\Q-\P\|^2 = \|\Q-\Q^*\|^2+\|\Q^*-\P\|^2\), with the right angle at \(\Q^*\). On \(E\), the last term is \(\ge0\), as for an obtuse angle at \(\Q^*\). So a distribution of \(E\) far from \(\Q^*\) is far from \(\P\). The inequality of item 2 holds whenever \(E\) is convex, as here (the simplex cut by a half-space), and \(\Q^*\) minimizes \(D(\cdot\|\P)\) on \(E\): for every \(\Q\in E\), the difference \(D(\Q\|\P)-D(\Q\|\Q^*)-D(\Q^*\|\P) = \sum_a\bigl(\Q(a)-\Q^*(a)\bigr)\log\frac{\Q^*(a)}{\P(a)}\) is the derivative at \(s=0\) of \(D\bigl((1-s)\Q^*+s\Q\,\|\,\P\bigr)\), which is \(\ge0\) because these mixtures stay in \(E\).</p></li><li><em>Maximum entropy.</em> If \(\P\) is uniform, \(D(\Q\|\P) = \log M-H(\Q)\), so \(\Q^*\) maximizes the entropy under the constraint: it is the Gibbs distribution of Lecture 1, with the same proof.</li><li><em>Chernoff bound.</em> For every \(n\) and every \(\lambda\ge0\), \(\P^n\bigl(\frac1n\sum_ig(\rv{X}_i)\ge t\bigr)\le2^{-n(\lambda t-\log Z(\lambda))}\), by Markov’s inequality (Problem 3). This bound has no polynomial factor, and Sanov’s theorem shows that, with the best \(\lambda\), its exponent cannot be improved.</li><li><em>Extreme thresholds.</em> If \(t\le\EE_\P[g(\rv{X})]\), then \(\P\in E\) and the exponent is \(0\) (\(\lambda^* = 0\)). If \(t = g_{\max}\), all the \(\rv{X}_i\) must maximize \(g\), and the exponent is \(-\log\P\bigl(g(\rv{X}) = g_{\max}\bigr)\), the limit \(\lambda\to\infty\). If \(t &gt; g_{\max}\), the event is empty.</li><li><em>Several constraints.</em> For \(E = \bigcap_j\{\Q:\ \EE_\Q[g_j(\rv{X})]\ge t_j\}\), the same proof works with \(\Q_\lambda(a)\propto\P(a)2^{\sum_j\lambda_jg_j(a)}\), \(\lambda_j\ge0\), if each constraint is either met with equality or has \(\lambda_j = 0\).</li></ul>
+<h4 class="tex-h">Example: the die.</h4>
+<p>Here \(\Xcal = \{1,\ldots,6\}\), \(\P\) is uniform, \(g(x) = x\) and \(t = 4\). The tilted distribution is \(\Q_\lambda(x) = 2^{\lambda x}/\sum_{k=1}^62^{\lambda k}\), and solving \(\EE_{\Q_\lambda}[\rv{X}] = 4\) numerically gives \(\lambda^*\approx0.2519\),</p>
+<div class="math-display">\[\Q^*\approx(0.103,\,0.123,\,0.146,\,0.174,\,0.207,\,0.247),
+  \quad
+  D(\Q^*\|\P) = 4\lambda^*-\log Z(\lambda^*)\approx0.0624\text{ bit}.\]</div>
+<p>So the probability that the average of \(n\) throws is at least \(4\) is \(2^{-0.0624\,n}\) to first order in the exponent. The exact values (computed from the distribution of the sum) show how the polynomial factors fade:</p>
+<div class="tex-center"><div class="table-wrap"><table class="tex-table"><tbody><tr><td class="al-left br">\(n\)</td><td class="al-center">\(10\)</td><td class="al-center">\(50\)</td><td class="al-center">\(100\)</td><td class="al-center">\(500\)</td><td class="al-center">\(1000\)</td><td class="al-center">\(\infty\)</td></tr><tr class="ht"><td class="al-left br">\(-\frac1n\log\P^n\bigl(\frac1n\sum_i\rv{X}_i\ge4\bigr)\)</td><td class="al-center">\(0.229\)</td><td class="al-center">\(0.111\)</td><td class="al-center">\(0.091\)</td><td class="al-center">\(0.070\)</td><td class="al-center">\(0.067\)</td><td class="al-center">\(0.0624\)</td></tr></tbody></table></div></div>
+<p>For \(n = 100\), the probability is \(1.8\times10^{-3}\); for \(n = 1000\), it is \(2^{-66.8}\approx8\times10^{-21}\).</p>
+<div class="widget" data-widget="l6-sanov" data-args="t=4"><noscript><p class="hint">Turn on JavaScript to see this illustration.</p></noscript></div>
+<h4 class="tex-h">What the sample looks like, given the event.</h4>
+<p>The minimizer \(\Q^*\) is more than a tool to compute the exponent.</p>
+<div class="tex-center"><div class="cn-box"><div class="tex-block"><p><strong>Conditional limit theorem.</strong> Let \(\EE_\P[g(\rv{X})] &lt; t &lt; g_{\max}\), and let \(E\) and \(\Q^*\) be as above. For every \(a\in\Xcal\),</p>
+<div class="math-display">\[\lim_{n\to\infty}\PP\bigl(\rv{X}_1 = a\cond\hat{\P}_{\rv{X}^n}\in E\bigr) = \Q^*(a).\]</div></div></div></div>
+<p>Given that the average of the die is at least \(4\), each throw looks like a throw of a die loaded according to \(\Q^*\): the faces are not equally likely any more, and a six has the probability \(0.247\). <em>Idea of the proof</em> (Problem 5): by the Pythagorean inequality, a type of \(E\) with \(D(\hat{\P}\|\Q^*)\ge\delta\) has \(D(\hat{\P}\|\P)\ge D(\Q^*\|\P)+\delta\), so the types of \(E\) far from \(\Q^*\) are exponentially less likely than the event itself. Given the event, the type is thus close to \(\Q^*\) with a probability tending to \(1\), and, by symmetry, \(\PP(\rv{X}_1 = a\cond\hat{\P}_{\rv{X}^n}\in E) = \EE\bigl[\hat{\P}_{\rv{X}^n}(a)\cond\hat{\P}_{\rv{X}^n}\in E\bigr]\).</p>
+<h3 class="cn-h cn-l1" id="cn-6-3"><span class="cn-num">6.3</span> Binary hypothesis testing</h3>
+<p>So far, the distribution \(\P\) was known, and we computed the probability of an unlikely sample. In statistics, the sample is given and the distribution is unknown. In the simplest problem, it is one of two candidates: we observe \(n\) samples \(\rv{X}_1,\ldots,\rv{X}_n\), i.i.d. from a distribution \(\P\) that is one of two known distributions on \(\Xcal\),</p>
+<div class="math-display">\[H_0:\ \P = \P_0\qquad\text{or}\qquad H_1:\ \P = \P_1.\]</div>
+<p>From \(x^n\), we must decide which <strong class="newword">hypothesis</strong> is true: \(H_0\) is the <strong class="newword">null hypothesis</strong>, usually “nothing happens”, and \(H_1\) the <strong class="newword">alternative</strong>. For example: a radar receives noise only (\(H_0\)) or an echo in noise (\(H_1\)); a patient is healthy or ill; a production line is in order or out of order; a coin is fair or biased; over a \(\mathrm{BSC}(p)\), the repetition code of Lecture 5 sent \(0\cdots0\) or \(1\cdots1\), and the received bits are i.i.d. \(\Bern(p)\) or \(\Bern(1-p)\).</p>
+<h4 class="tex-h">Tests and their two errors.</h4>
+<p>A <strong class="newword">test</strong> is a set \(\Dcal\subseteq\Xcal^n\), the <strong class="newword">decision region</strong> of \(H_0\): we decide \(H_0\) if \(x^n\in\Dcal\), and \(H_1\) if \(x^n\in\Dcal^c\). It has two error probabilities:</p>
+<div class="math-display">\[\begin{aligned}
+  \alpha(\Dcal) &amp;:= \P_0^n(\Dcal^c) &amp;&amp;\text{\newword{false alarm} (type~I error):
+    decide $H_1$ when $H_0$ is true,} \\
+  \beta(\Dcal) &amp;:= \P_1^n(\Dcal) &amp;&amp;\text{\newword{missed detection} (type~II error):
+    decide $H_0$ when $H_1$ is true.}
+\end{aligned}\]</div>
+<p>The two errors are in tension: \(\Dcal = \Xcal^n\) has \(\alpha = 0\) but \(\beta = 1\), and \(\Dcal = \emptyset\) has \(\beta = 0\) but \(\alpha = 1\). They often have different costs (a missed illness against a false alarm), and no prior probability of the hypotheses is assumed for now.</p>
+<h4 class="tex-h">Assumptions.</h4>
+<p>Throughout, \(\P_0\ne\P_1\), and \(\P_0(a) &gt; 0\), \(\P_1(a) &gt; 0\) for all \(a\in\Xcal\). Otherwise the problem degenerates. A letter of probability \(0\) under both laws can be removed from \(\Xcal\). A letter \(a\) with \(\P_1(a) = 0 &lt; \P_0(a)\) proves \(H_0\) when it appears: the test that decides \(H_0\) only then has \(\beta = 0\), its \(\alpha\) decays exponentially, and \(D(\P_0\|\P_1) = \infty\).</p>
+<h4 class="tex-h">The log-likelihood ratio.</h4>
+<p>What does an observation \(x^n\) say about the hypotheses? It is \(\frac{\P_0^n(x^n)}{\P_1^n(x^n)}\) times more likely under \(H_0\) than under \(H_1\). This <strong class="newword">likelihood ratio</strong> is a product of \(n\) factors, so we take its logarithm and divide by \(n\): the <strong class="newword">normalized log-likelihood ratio</strong> is</p>
+<div class="math-display">\[\boxed{\ \ell(x^n) := \frac1n\log\frac{\P_0^n(x^n)}{\P_1^n(x^n)}
+  = \frac1n\sum_{i=1}^n\log\frac{\P_0(x_i)}{\P_1(x_i)}
+  = D(\hat{\P}_{x^n}\|\P_1)-D(\hat{\P}_{x^n}\|\P_0).\ }\]</div>
+<p>Indeed, the middle expression is \(\EE_{\hat{\P}_{x^n}}\bigl[\log\frac{\P_0(\rv{X})}{\P_1(\rv{X})}\bigr]\), and, for every \(\Q\in\Pcal(\Xcal)\),</p>
+<div class="math-display">\[\EE_\Q\Bigl[\log\frac{\P_0(\rv{X})}{\P_1(\rv{X})}\Bigr]
+  = \EE_\Q\Bigl[\log\frac{\Q(\rv{X})}{\P_1(\rv{X})}\Bigr]-\EE_\Q\Bigl[\log\frac{\Q(\rv{X})}{\P_0(\rv{X})}\Bigr]
+  = D(\Q\|\P_1)-D(\Q\|\P_0).\]</div>
+<p>Each sample brings \(\log\frac{\P_0(x_i)}{\P_1(x_i)}\) bits of evidence for \(H_0\) (against it, if negative), and \(\ell(x^n)\) depends on \(x^n\) through its type only: it is positive when the type is closer to \(\P_0\) than to \(\P_1\). By the law of large numbers,</p>
+<div class="math-display">\[\ell(\rv{X}^n)\to D(\P_0\|\P_1) &gt; 0\ \text{ under }H_0,
+  \qquad
+  \ell(\rv{X}^n)\to-D(\P_1\|\P_0) &lt; 0\ \text{ under }H_1.\]</div>
+<div class="tex-center"><figure class="tikz"><img src="figures/lecture-6-47b709df6dbd3df642d7.svg" alt="Figure 3 of the notes" style="width:678px"></figure></div>
+<p>The picture shows the distribution of \(\ell(\rv{X}^n)\) under each hypothesis, and a test that decides \(H_0\) if the evidence exceeds a threshold, \(\ell(x^n) &gt; t\). Both bumps concentrate as \(n\) grows, and both \(\alpha\) and \(\beta\) are probabilities of large deviations if \(-D(\P_1\|\P_0) &lt; t &lt; D(\P_0\|\P_1)\).</p>
+<h3 class="cn-h cn-l1" id="cn-6-4"><span class="cn-num">6.4</span> The Neyman–Pearson lemma</h3>
+<p>Which tests are worth considering? Since the two errors cannot be minimized together, we weigh them: for a weight \(\tau &gt; 0\), we look for the test that minimizes \(\alpha(\Dcal)+\tau\,\beta(\Dcal)\), as if a missed detection cost \(\tau\) times as much as a false alarm. For every test,</p>
+<div class="math-display">\[\alpha(\Dcal)+\tau\,\beta(\Dcal)
+  = \sum_{x^n\notin\Dcal}\P_0^n(x^n)+\sum_{x^n\in\Dcal}\tau\,\P_1^n(x^n)
+  \ge\sum_{x^n\in\Xcal^n}\min\bigl\{\P_0^n(x^n),\,\tau\,\P_1^n(x^n)\bigr\},\]</div>
+<p>since each sequence contributes one of the two terms: \(\P_0^n(x^n)\) if we decide \(H_1\) on it, and \(\tau\,\P_1^n(x^n)\) if we decide \(H_0\). The best test picks the smaller term for every sequence: it decides \(H_0\) if the observation is more than \(\tau\) times more likely under \(H_0\) than under \(H_1\). This is the <strong class="newword">likelihood ratio test</strong> (LRT) with the threshold \(\tau\), a threshold on the evidence as in the picture above:</p>
+<div class="math-display">\[\Dcal_\tau := \Bigl\{x^n\in\Xcal^n:\ \frac{\P_0^n(x^n)}{\P_1^n(x^n)} &gt; \tau\Bigr\}
+  = \bigl\{x^n:\ \ell(x^n) &gt; t\bigr\},\qquad\tau = 2^{nt}.\]</div>
+<div class="tex-center"><div class="cn-box"><div class="tex-block"><p><strong>Neyman–Pearson lemma.</strong> For every \(\tau &gt; 0\) and every test \(\Dcal\subseteq\Xcal^n\),</p>
+<div class="math-display">\[\alpha(\Dcal)+\tau\,\beta(\Dcal)\ \ge\ \alpha(\Dcal_\tau)+\tau\,\beta(\Dcal_\tau)
+    = \sum_{x^n\in\Xcal^n}\min\bigl\{\P_0^n(x^n),\,\tau\,\P_1^n(x^n)\bigr\}.\]</div>
+<p>Consequently, if \(\alpha(\Dcal)\le\alpha(\Dcal_\tau)\), then \(\beta(\Dcal)\ge\beta(\Dcal_\tau)\), and if \(\beta(\Dcal)\le\beta(\Dcal_\tau)\), then \(\alpha(\Dcal)\ge\alpha(\Dcal_\tau)\): no test improves on both error probabilities of a likelihood ratio test.</p></div></div></div>
+<div class="tex-proof"><em>Proof.</em> <p>The bound was shown above for every test, and it holds with equality for \(\Dcal_\tau\), which picks the smaller term for every sequence: \(x^n\in\Dcal_\tau\) if and only if \(\tau\P_1^n(x^n) &lt; \P_0^n(x^n)\). For the consequences, the inequality reads \(\tau\bigl(\beta(\Dcal)-\beta(\Dcal_\tau)\bigr)\ge\alpha(\Dcal_\tau)-\alpha(\Dcal)\), with \(\tau &gt; 0\): if the right side is \(\ge0\), so is the left side, and if the left side is \(\le0\), so is the right side.</p></div>
+<h4 class="tex-h">Remarks.</h4>
+<ul class="tex-list"><li><em>Bayesian reading.</em> If the hypotheses have the prior probabilities \(\pi_0\) and \(\pi_1 = 1-\pi_0\), the error probability of a test is \(\pi_0\,\alpha(\Dcal)+\pi_1\,\beta(\Dcal) = \pi_0\bigl(\alpha(\Dcal)+\frac{\pi_1}{\pi_0}\beta(\Dcal)\bigr)\). By the lemma, it is minimized by the LRT with \(\tau = \frac{\pi_1}{\pi_0}\): decide \(H_0\) if \(\pi_0\P_0^n(x^n) &gt; \pi_1\P_1^n(x^n)\), the <strong class="newword">maximum a posteriori</strong> rule. For equal priors, \(\tau = 1\) (\(t = 0\)): this is the <strong class="newword">maximum-likelihood</strong> rule of Lecture 5, and the majority vote of the repetition code.</li><li><em>A test on the type.</em> Since \(\ell(x^n)\) depends on \(x^n\) through its type only, so does an LRT: it decides \(H_0\) if the type is closer to \(\P_0\) than to \(\P_1\) by a margin \(t\). For a binary alphabet, it compares the number of ones with a threshold.</li><li><em>Randomization.</em> The LRTs of a given \(n\) realize finitely many pairs \((\alpha,\beta)\). To reach a prescribed \(\alpha\) exactly, one decides at random on the sequences with \(\P_0^n(x^n) = \tau\P_1^n(x^n)\) (Problem 6). This is not needed for the exponents below.</li></ul>
+<p><em>Example (a coin).</em> Is a coin fair, \(\P_0 = \Bern(\frac12)\), or biased with \(\P_1 = \Bern(\frac14)\), where \(1\) stands for heads? Each head brings \(\log\frac{1/2}{1/4} = 1\) bit of evidence for \(H_0\), and each tail \(\log\frac{1/2}{3/4}\approx-0.585\) bit. With \(k\) heads in \(n\) throws, \(\ell(x^n) &gt; t\) if and only if \(k\ge k_0\), for some integer \(k_0\). For \(n = 20\):</p>
+<div class="tex-center"><div class="table-wrap"><table class="tex-table"><tbody><tr><td class="al-left br">decide “fair” if \(k\ge k_0\), with \(k_0 =\)</td><td class="al-center">\(6\)</td><td class="al-center">\(7\)</td><td class="al-center">\(8\)</td><td class="al-center">\(9\)</td><td class="al-center">\(10\)</td></tr><tr class="ht"><td class="al-left br">\(\alpha = \PP\bigl(\rv{K} &lt; k_0\bigr)\), \(\rv{K}\sim\mathrm{Bin}(20,\frac12)\)</td><td class="al-center">\(0.021\)</td><td class="al-center">\(0.058\)</td><td class="al-center">\(0.132\)</td><td class="al-center">\(0.252\)</td><td class="al-center">\(0.412\)</td></tr><tr><td class="al-left br">\(\beta = \PP\bigl(\rv{K}\ge k_0\bigr)\), \(\rv{K}\sim\mathrm{Bin}(20,\frac14)\)</td><td class="al-center">\(0.383\)</td><td class="al-center">\(0.214\)</td><td class="al-center">\(0.102\)</td><td class="al-center">\(0.041\)</td><td class="al-center">\(0.014\)</td></tr></tbody></table></div></div>
+<p>The maximum-likelihood test is \(k_0 = 8\) (it decides “fair” if \(k &gt; 7.38\)), with \(\alpha+\beta = 0.233\), the smallest sum. By the lemma, a test with an \(\alpha\) not larger than that of \(k_0 = 7\) has \(\beta\ge0.214\).</p>
+<div class="widget" data-widget="l6-test" data-args=""><noscript><p class="hint">Turn on JavaScript to see this illustration.</p></noscript></div>
+<h3 class="cn-h cn-l1" id="cn-6-5"><span class="cn-num">6.5</span> Stein’s regime: one error probability is fixed</h3>
+<p>How fast can the two error probabilities vanish as \(n\) grows? The answer depends on what is asked of each. In <strong class="newword">Stein’s regime</strong> (this section), the false alarm probability is only required to stay below a level \(\epsilon\), and the missed detection probability is minimized:</p>
+<div class="math-display">\[\beta_n^*(\epsilon) := \min\bigl\{\beta(\Dcal):\ \Dcal\subseteq\Xcal^n,\ \alpha(\Dcal)\le\epsilon\bigr\}.\]</div>
+<p>In <strong class="newword">Chernoff’s regime</strong> (Section 6.6), both must decay exponentially.</p>
+<p><em>Idea.</em> Under \(H_0\), \(\ell(\rv{X}^n)\to D(\P_0\|\P_1)\): the sequences that occur under \(H_0\) are about \(2^{nD(\P_0\|\P_1)}\) times less likely under \(H_1\). A test with \(\alpha\le\epsilon\) must decide \(H_0\) on a good part of them, so its \(\beta\) is about \(2^{-nD(\P_0\|\P_1)}\) at best.</p>
+<div class="tex-center"><div class="cn-box"><div class="tex-block"><p><strong>Chernoff–Stein lemma.</strong> For every \(\epsilon\in(0,1)\),</p>
+<div class="math-display">\[\lim_{n\to\infty}-\frac1n\log\beta_n^*(\epsilon) = D(\P_0\|\P_1),
+    \qquad\text{i.e.,}\qquad
+    \beta_n^*(\epsilon)\doteq2^{-nD(\P_0\|\P_1)}.\]</div></div></div></div>
+<div class="tex-proof"><em>Proof.</em> <p>Let \(D := D(\P_0\|\P_1)\). The sequences that occur under \(H_0\) are those of the typical set \(\mathcal{A} := \Tcal_\delta^{(n)}(\P_0)\) of Lecture 2, where \(\delta\in(0,1]\): \(\P_0^n(\mathcal{A}^c)\le\delta_T := \delta_T(\delta,n,\P_0)\to0\). By the typical average lemma with \(g = \log\frac{\P_0}{\P_1}\), whose mean under \(\P_0\) is \(D\), every \(x^n\in\mathcal{A}\) has \(|\ell(x^n)-D|\le\delta c_0\), where \(c_0 := \EE_{\P_0}\bigl[\bigl|\log\frac{\P_0(\rv{X})}{\P_1(\rv{X})}\bigr|\bigr]\), i.e.,</p>
+<div class="math-display">\[2^{n(D-\delta c_0)}\le\frac{\P_0^n(x^n)}{\P_1^n(x^n)}\le2^{n(D+\delta c_0)}.
+  \tag{$*$}\]</div>
+<p><em>Achievability.</em> Take the test \(\Dcal = \mathcal{A}\). Since \(\delta_T\to0\) and \(\epsilon &gt; 0\), \(\alpha(\mathcal{A}) = \P_0^n(\mathcal{A}^c)\le\delta_T\le\epsilon\) for \(n\) large enough: \(\mathcal{A}\) is then one of the tests in the minimum that defines \(\beta_n^*(\epsilon)\), and, by the left inequality of \((*)\),</p>
+<div class="math-display">\[\beta_n^*(\epsilon)\le\beta(\mathcal{A}) = \sum_{x^n\in\mathcal{A}}\P_1^n(x^n)
+  \le2^{-n(D-\delta c_0)}\sum_{x^n\in\mathcal{A}}\P_0^n(x^n)\le2^{-n(D-\delta c_0)}.\]</div>
+<p>So \(\liminf_n-\frac1n\log\beta_n^*(\epsilon)\ge D-\delta c_0\).</p>
+<p><em>Converse.</em> Let \(\Dcal\) be any test with \(\alpha(\Dcal)\le\epsilon\). Then \(\P_0^n(\Dcal\cap\mathcal{A})\ge1-\P_0^n(\Dcal^c)-\P_0^n(\mathcal{A}^c)\ge1-\epsilon-\delta_T\), and, by the right inequality of \((*)\),</p>
+<div class="math-display">\[\beta(\Dcal)\ge\P_1^n(\Dcal\cap\mathcal{A})
+  \ge2^{-n(D+\delta c_0)}\,\P_0^n(\Dcal\cap\mathcal{A})
+  \ge(1-\epsilon-\delta_T)\,2^{-n(D+\delta c_0)}.\]</div>
+<p>This holds for every test with \(\alpha(\Dcal)\le\epsilon\), so</p>
+<div class="math-display">\[\beta_n^*(\epsilon)\ge(1-\epsilon-\delta_T)\,2^{-n(D+\delta c_0)}.\]</div>
+<p>Since \(1-\epsilon-\delta_T\ge\frac{1-\epsilon}{2} &gt; 0\) for \(n\) large enough, \(\limsup_n-\frac1n\log\beta_n^*(\epsilon)\le D+\delta c_0\). Both bounds hold for every \(\delta\in(0,1]\).</p></div>
+<h4 class="tex-h">Remarks.</h4>
+<ul class="tex-list"><li><em>Operational meaning of the divergence.</em> \(D(\P_0\|\P_1)\) is the best exponent of the missed detection probability: it measures how well samples of \(\P_0\) are told from \(\P_1\). Exchanging the roles (the minimal \(\alpha\) under \(\beta\le\epsilon\)) gives \(D(\P_1\|\P_0)\): the asymmetry of the divergence is the asymmetry of the two errors.</li><li><em>The level does not matter.</em> The exponent is the same for \(\epsilon = 10^{-6}\) and for \(\epsilon = 0.99\): by the converse, tests whose \(\beta_n\) has an exponent larger than \(D(\P_0\|\P_1)\) have \(\alpha_n\to1\).</li><li><em>Which test?</em> The typical set \(\Tcal_\delta^{(n)}(\P_0)\) does not depend on \(\P_1\): the test “is \(x^n\) typical for \(\P_0\)?” is optimal in the exponent against every alternative (see also Problem 10). An LRT with \(t\) slightly below \(D(\P_0\|\P_1)\) does at least as well: it always has \(\beta(\Dcal_\tau)\le2^{-nt}\), since \(\P_1^n(x^n) &lt; 2^{-nt}\P_0^n(x^n)\) on \(\Dcal_\tau\), and its \(\alpha\) tends to \(0\) by the law of large numbers.</li><li><em>Tools.</em> The proof uses neither Sanov’s theorem nor the Neyman–Pearson lemma, only the typical set of Lecture 2. Here \(\alpha\) stays at a fixed level instead of decaying exponentially, so the threshold of the best test tends to \(D(\P_0\|\P_1)\) as \(n\) grows. Section 6.6 gives the achievability again, with \(\lambda\to0\), but not the converse for a fixed \(\epsilon\): the bound below only gives the exponent \(\frac{D(\P_0\|\P_1)}{1-\epsilon}\).</li><li><em>A converse for every \(n\).</em> By the data processing inequality, every test has \(\beta\ge2^{-(nD(\P_0\|\P_1)+1)/(1-\alpha)}\) (Problem 8).</li></ul>
+<p><em>Example (sample size).</em> How many samples tell \(\P_0 = \Bern(0.45)\) from \(\P_1 = \Bern(0.5)\) with \(\alpha\le10^{-2}\) and \(\beta\le10^{-30}\)? Here \(D(\P_0\|\P_1)\approx0.00723\) bit, and the lemma gives \(n\approx\frac{\log10^{30}}{0.00723}\approx13{,}800\) to first order. The exact answer (binomial tails, best threshold) is \(n\approx19{,}000\): the lemma gives the exponent, and the constraint on \(\alpha\) costs a term of order \(\sqrt{n}\) in the exponent of \(\beta\).</p>
+<h3 class="cn-h cn-l1" id="cn-6-6"><span class="cn-num">6.6</span> Chernoff’s regime: both errors decay exponentially</h3>
+<p>In Stein’s regime, \(\alpha_n\) does not tend to \(0\) exponentially. If both errors must decay exponentially, \(\alpha_n\doteq2^{-nr_\alpha}\) and \(\beta_n\doteq2^{-nr_\beta}\), which pairs of <strong class="newword">error exponents</strong> \((r_\alpha,r_\beta)\) are possible? By the Neyman–Pearson lemma, for each \(n\), the likelihood ratio test \(\Dcal_\tau\) minimizes the weighted sum \(\alpha+\tau\beta\). So we consider these tests first: we compute their exponents (item 1 of the box below), and then prove that no test has better exponents (item 2). An LRT is a test on the type, and its two error events are large deviations of an average:</p>
+<div class="math-display">\[\alpha(\Dcal_\tau) = \P_0^n\bigl(\ell(\rv{X}^n)\le t\bigr),
+  \qquad
+  \beta(\Dcal_\tau) = \P_1^n\bigl(\ell(\rv{X}^n) &gt; t\bigr).\]</div>
+<p>Both decay exponentially if and only if \(t\) lies strictly between the two limits of Section 6.3, \(-D(\P_1\|\P_0) &lt; t &lt; D(\P_0\|\P_1)\); the value \(t = 0\), the maximum-likelihood test (\(\tau = 1\)), is one of them. Otherwise, one of the two errors does not even tend to \(0\): by the law of large numbers, \(\alpha\to1\) if \(t &gt; D(\P_0\|\P_1)\) and \(\beta\to1\) if \(t &lt; -D(\P_1\|\P_0)\); at an end of the interval, it tends to \(\frac12\), by the central limit theorem.</p>
+<h4 class="tex-h">The closest points.</h4>
+<p>Fix such a \(t\). The test cuts the simplex with the hyperplane \(\EE_\Q\bigl[\log\frac{\P_0(\rv{X})}{\P_1(\rv{X})}\bigr] = t\), on which \(\ell = t\), and decides \(H_1\) if the type falls on the side of \(\P_1\) (picture). By Sanov’s theorem, the exponent of \(\alpha\) is the divergence from \(\P_0\) of the closest point on the side of \(\P_1\), and the exponent of \(\beta\) is the divergence from \(\P_1\) of the closest point on the side of \(\P_0\).</p>
+<div class="tex-center"><figure class="tikz"><img src="figures/lecture-6-5dd38859fa10cb4a2060.svg" alt="Figure 4 of the notes" style="width:593px"></figure></div>
+<p>Section 6.2 gives both points. With \(g := \log\frac{\P_1}{\P_0}\), a false alarm is the event \(\{\ell(x^n)\le t\} = \bigl\{\frac1n\sum_ig(x_i)\ge-t\bigr\}\) under \(\P_0\): its closest point tilts \(\P_0\) toward \(\P_1\), as \(\P_0(a)2^{\lambda g(a)}\propto\P_0(a)^{1-\lambda}\P_1(a)^{\lambda}\) with \(\lambda\ge0\). A missed detection is the event \(\{\ell(x^n) &gt; t\} = \bigl\{\frac1n\sum_i(-g(x_i)) &gt; t\bigr\}\) under \(\P_1\): its closest point tilts \(\P_1\) toward \(\P_0\), as \(\P_1(a)2^{-\mu g(a)}\propto\P_0(a)^{\mu}\P_1(a)^{1-\mu}\) with \(\mu\ge0\). Both tilts move on the same curve: for \(\lambda\in[0,1]\), let</p>
+<div class="math-display">\[\boxed{\ \P_\lambda(a) := \frac{\P_0(a)^{1-\lambda}\,\P_1(a)^{\lambda}}{Z(\lambda)},
+  \qquad Z(\lambda) := \sum_{a\in\Xcal}\P_0(a)^{1-\lambda}\,\P_1(a)^{\lambda},\ }\]</div>
+<p>a curve of distributions from \(\P_0\) (\(\lambda = 0\)) to \(\P_1\) (\(\lambda = 1\)); the tilt of \(\P_1\) with the parameter \(\mu\) is \(\P_{1-\mu}\). Moreover, by Section 6.2, each closest point meets its constraint with equality: it is on the hyperplane. So both closest points are where the curve crosses the hyperplane, and we need the value of \(\ell\) along the curve:</p>
+<div class="math-display">\[t_\lambda := \EE_{\P_\lambda}\Bigl[\log\frac{\P_0(\rv{X})}{\P_1(\rv{X})}\Bigr]
+  = D(\P_\lambda\|\P_1)-D(\P_\lambda\|\P_0).\]</div>
+<p>Since \(\log Z(\lambda)\) has the derivative \(\EE_{\P_\lambda}\bigl[\log\frac{\P_1(\rv{X})}{\P_0(\rv{X})}\bigr] = -t_\lambda\) and is strictly convex (Problem 2), \(\lambda\mapsto t_\lambda\) is continuous and strictly decreasing, from \(t_0 = D(\P_0\|\P_1)\) to \(t_1 = -D(\P_1\|\P_0)\). So the curve crosses the hyperplane of every threshold \(t\in\bigl(-D(\P_1\|\P_0),D(\P_0\|\P_1)\bigr)\) exactly once, at the \(\lambda\in(0,1)\) with \(t_\lambda = t\), and the two closest points are this same \(\P_\lambda\).</p>
+<div class="tex-center"><div class="cn-box"><div class="tex-block"><p><strong>Error exponents of the likelihood ratio tests.</strong> Let \(-D(\P_1\|\P_0) &lt; t &lt; D(\P_0\|\P_1)\), and let \(\lambda\in(0,1)\) be such that \(t_\lambda = t\).</p>
+<ol class="tex-list enum-decimal enum-dot"><li><p><em>Achievability.</em> The likelihood ratio tests with the thresholds \(\tau_n = 2^{nt}\) have</p>
+<div class="math-display">\[\alpha(\Dcal_{\tau_n})\doteq2^{-nD(\P_\lambda\|\P_0)}
+        \qquad\text{and}\qquad
+        \beta(\Dcal_{\tau_n})\doteq2^{-nD(\P_\lambda\|\P_1)},\]</div>
+<p>where \(D(\P_\lambda\|\P_0) = -\lambda t-\log Z(\lambda)\) and \(D(\P_\lambda\|\P_1) = (1-\lambda)t-\log Z(\lambda)\).</p></li><li><em>Converse.</em> No sequence of tests has both \(\liminf_n-\frac1n\log\alpha_n &gt; D(\P_\lambda\|\P_0)\) and \(\liminf_n-\frac1n\log\beta_n &gt; D(\P_\lambda\|\P_1)\).</li></ol></div></div></div>
+<div class="tex-proof"><em>Proof.</em> <p><em>1.</em> This is item 3 of Section 6.2, applied twice. For \(\alpha\) (source \(\P_0\), function \(g\), threshold \(-t\)), the tilted distribution with the parameter \(\lambda\ge0\) is \(\P_0(a)2^{\lambda g(a)}/Z(\lambda) = \P_\lambda(a)\), and \(\EE_{\P_\lambda}[g(\rv{X})] = -t_\lambda = -t\): the exponent is \(\lambda(-t)-\log Z(\lambda) = D(\P_\lambda\|\P_0)\). For \(\beta\) (source \(\P_1\), function \(-g\), threshold \(t\)), the tilted distribution with the parameter \(1-\lambda\ge0\) is \(\P_1(a)2^{-(1-\lambda)g(a)}/Z(\lambda) = \P_\lambda(a)\) again, and \(\EE_{\P_\lambda}[-g(\rv{X})] = t\): the exponent is \((1-\lambda)t-\log Z(\lambda) = D(\P_\lambda\|\P_1)\). Each threshold is below the maximum of its function, because \(\P_\lambda\) has full support and \(g\) is not constant.</p>
+<p><em>2.</em> Assume that some tests have \(\alpha_n\le2^{-n(D(\P_\lambda\|\P_0)+\delta)}\) and \(\beta_n\le2^{-n(D(\P_\lambda\|\P_1)+\delta)}\) for some \(\delta &gt; 0\) and all large \(n\). By the Neyman–Pearson lemma with \(\tau_n = 2^{nt}\), in the form \(\alpha+\tau\beta\), which compares \(\Dcal_{\tau_n}\) with any test, whatever its \(\alpha\),</p>
+<div class="math-display">\[\alpha(\Dcal_{\tau_n})\le\alpha_n+\tau_n\,\beta_n
+  \le2^{-n(D(\P_\lambda\|\P_0)+\delta)}+2^{n(t-D(\P_\lambda\|\P_1)-\delta)}
+  = 2\cdot2^{-n(D(\P_\lambda\|\P_0)+\delta)},\]</div>
+<p>since \(t-D(\P_\lambda\|\P_1) = -D(\P_\lambda\|\P_0)\). This contradicts \(\alpha(\Dcal_{\tau_n})\doteq2^{-nD(\P_\lambda\|\P_0)}\).</p></div>
+<div class="tex-center"><figure class="tikz"><img src="figures/lecture-6-ec543f0f07b88f02fe27.svg" alt="Figure 5 of the notes" style="width:219px"></figure></div>
+<h4 class="tex-h">The trade-off.</h4>
+<p>As the threshold \(t\) decreases from \(D(\P_0\|\P_1)\) to \(-D(\P_1\|\P_0)\), \(\lambda\) goes from \(0\) to \(1\) and \(\P_\lambda\) moves from \(\P_0\) to \(\P_1\): the exponent \(r_\alpha = D(\P_\lambda\|\P_0)\) increases from \(0\) to \(D(\P_1\|\P_0)\), and \(r_\beta = D(\P_\lambda\|\P_1)\) decreases from \(D(\P_0\|\P_1)\), the exponent of Stein’s regime, to \(0\) (Problem 2). By item 2, the curve \(\lambda\mapsto\bigl(D(\P_\lambda\|\P_0),D(\P_\lambda\|\P_1)\bigr)\) is the boundary of the possible pairs of exponents (picture, for the coin of Section 6.4).</p>
+<h4 class="tex-h">Bayesian error probability.</h4>
+<p>With prior probabilities \(\pi_0,\pi_1 &gt; 0\), the smallest error probability is</p>
+<div class="math-display">\[P_e^{(n)} := \min_{\Dcal\subseteq\Xcal^n}\bigl\{\pi_0\,\alpha(\Dcal)+\pi_1\,\beta(\Dcal)\bigr\}.\]</div>
+<p>The larger of the two errors dominates: the exponent of \(\pi_0\alpha+\pi_1\beta\) is the smaller of \(r_\alpha\) and \(r_\beta\). On the trade-off curve, it is largest where the two exponents are equal (the dot of the picture), i.e., for \(t = t_\lambda = 0\), the maximum-likelihood test.</p>
+<div class="tex-center"><div class="cn-box"><div class="tex-block"><p><strong>Chernoff information.</strong> For all priors \(\pi_0,\pi_1 &gt; 0\), \(P_e^{(n)}\doteq2^{-nC(\P_0,\P_1)}\), where</p>
+<div class="math-display">\[C(\P_0,\P_1) := -\min_{0\le\lambda\le1}\log\sum_{a\in\Xcal}\P_0(a)^{1-\lambda}\,\P_1(a)^{\lambda}
+    = D(\P_{\lambda^*}\|\P_0) = D(\P_{\lambda^*}\|\P_1),\]</div>
+<p>and \(\lambda^*\in(0,1)\) is such that \(t_{\lambda^*} = 0\).</p></div></div></div>
+<div class="tex-proof"><em>Proof.</em> <p>Since \(t_\lambda\) decreases from \(t_0 &gt; 0\) to \(t_1 &lt; 0\), there is exactly one \(\lambda^*\in(0,1)\) with \(t_{\lambda^*} = 0\). By the two formulas of the previous box, \(D(\P_{\lambda^*}\|\P_0) = D(\P_{\lambda^*}\|\P_1) = -\log Z(\lambda^*)\), and this is the maximum of \(-\log Z(\lambda)\) by item 2 of Section 6.2 with \(t = 0\). The maximum-likelihood test (\(\tau = 1\), \(t = 0\)) has \(\alpha\doteq\beta\doteq2^{-nC(\P_0,\P_1)}\), hence \(P_e^{(n)}\le\pi_0\alpha+\pi_1\beta\doteq2^{-nC(\P_0,\P_1)}\). Conversely, for every test, \(\pi_0\alpha+\pi_1\beta\ge\min\{\pi_0,\pi_1\}(\alpha+\beta)\), and \(\alpha+\beta\) is minimized by the maximum-likelihood test (Neyman–Pearson lemma with \(\tau = 1\)).</p></div>
+<p>The priors do not change the exponent. The Chernoff information is symmetric, \(C(\P_0,\P_1) = C(\P_1,\P_0)\), and smaller than both divergences.</p>
+<p><em>Examples.</em> (a) For the coin, \(\P_0 = \Bern(\frac12)\) and \(\P_1 = \Bern(\frac14)\): the exponents of Stein’s regime are \(D(\P_0\|\P_1)\approx0.208\) and \(D(\P_1\|\P_0)\approx0.189\) bit. The maximum-likelihood test decides “fair” if the fraction of heads exceeds \(\theta^* = \frac{\log(3/2)}{\log3}\approx0.369\), and \(C(\P_0,\P_1) = d(\theta^*\|\frac12) = d(\theta^*\|\frac14)\approx0.050\) bit, where \(d(\theta\|p) := D(\Bern(\theta)\|\Bern(p))\). For \(n = 100\), this test has \(\alpha = 0.0033\) and \(\beta = 0.0052\). (b) For the repetition code over the \(\mathrm{BSC}(p)\), \(\P_0 = \Bern(p)\) and \(\P_1 = \Bern(1-p)\): by symmetry, \(\lambda^* = \frac12\), and</p>
+<div class="math-display">\[C(\P_0,\P_1) = -\log\bigl(2\sqrt{p(1-p)}\bigr)\approx0.737\text{ bit for }p = 0.1.\]</div>
+<p>The error probability of the majority vote is \(2^{-0.737\,n}\) to first order: for \(n = 23\), it is \(4.7\times10^{-7}\) (Problem 9).</p>
+<div class="widget" data-widget="l6-exponents" data-args=""><noscript><p class="hint">Turn on JavaScript to see this illustration.</p></noscript></div>
+<h4 class="tex-h">History.</h4>
+<p>The likelihood ratio test and its optimality are due to Neyman and Pearson (1933). Cramér (1938) computed the exponents of the large deviations of averages, and Chernoff (1952) the bound and the information that bear his name; the lemma of Section 6.5 is due to Stein, and was reported by Chernoff (1956). Sanov proved his theorem in 1957. Kullback’s book <em>Information Theory and Statistics</em> (1959) made the divergence a tool of statistics, Hoeffding (1965) showed that tests on the type are asymptotically optimal, and Csiszár (1975, 1984) developed the geometry of the divergence (the Pythagorean inequality) and the conditional limit theorem. Today, the same quantities size clinical trials and A/B tests, set the thresholds of radars and spam filters, and bound the error probability of the codes of Lecture 5.</p>
+<div class="widget" data-widget="l6-applications" data-args="place=end"><noscript><p class="hint">Turn on JavaScript to see this illustration.</p></noscript></div></div>
+</section>
+<section class="block" id="quiz" aria-labelledby="quiz-h">
+  <div class="block-head"><h2 id="quiz-h">Quiz</h2><p class="block-sub">22 questions &middot; one correct answer each</p></div>
+  <p class="hint">Pick an answer to check it. Your answers are kept in this browser only.</p>
+  <noscript><p class="hint">Turn on JavaScript to check your answers.</p></noscript>
+  <div class="scoreboard" data-board>
+    <div class="score-bits" data-score-bits></div>
+    <p class="score-text" data-score-text>0 of 22 answered</p>
+    <button type="button" class="btn-quiet" data-reset>Start again</button>
+  </div>
+  <ol class="quiz" data-quiz="lecture-6">
+<li class="q" id="q1" data-key="5f59813f" data-check="721c6e42">
+  <div class="q-num" aria-hidden="true">Q1</div>
+  <div class="q-body">
+    <div class="q-stem"><p>Let \(\rv{X}^n\sim\P^n\), and let \(E\) be a closed set of distributions in which every point is a limit of interior points. To first order in the exponent, the probability that the type \(\hat{\P}_{\rv{X}^n}\) falls in \(E\) is</p></div>
+    <div class="q-opts" role="group" aria-label="Answers to question 1"><button type="button" class="opt" data-letter="A"><span class="opt-letter">A</span><span class="opt-text">\(2^{-n\min_{\Q\in E}D(\P\|\Q)}\)</span></button><button type="button" class="opt" data-letter="B"><span class="opt-letter">B</span><span class="opt-text">\(2^{-n\min_{\Q\in E}D(\Q\|\P)}\)</span></button><button type="button" class="opt" data-letter="C"><span class="opt-letter">C</span><span class="opt-text">\(2^{-n\max_{\Q\in E}D(\Q\|\P)}\)</span></button><button type="button" class="opt" data-letter="D"><span class="opt-letter">D</span><span class="opt-text">\(2^{-n\min_{\Q\in E}H(\Q)}\)</span></button></div>
+    <p class="q-feedback" aria-live="polite"></p>
+  </div>
+</li>
+<li class="q" id="q2" data-key="50a3bb54" data-check="62229a92">
+  <div class="q-num" aria-hidden="true">Q2</div>
+  <div class="q-body">
+    <div class="q-stem"><p>For two positive sequences, \(a_n\doteq b_n\) means that</p></div>
+    <div class="q-opts" role="group" aria-label="Answers to question 2"><button type="button" class="opt" data-letter="A"><span class="opt-letter">A</span><span class="opt-text">\(\frac{a_n}{b_n}\to1\).</span></button><button type="button" class="opt" data-letter="B"><span class="opt-letter">B</span><span class="opt-text">\(a_n-b_n\to0\).</span></button><button type="button" class="opt" data-letter="C"><span class="opt-letter">C</span><span class="opt-text">\(\frac1n\log\frac{a_n}{b_n}\to0\).</span></button><button type="button" class="opt" data-letter="D"><span class="opt-letter">D</span><span class="opt-text">\(a_n = b_n\) for all large \(n\).</span></button></div>
+    <p class="q-feedback" aria-live="polite"></p>
+  </div>
+</li>
+<li class="q" id="q3" data-key="a6c010da" data-check="f66694dd">
+  <div class="q-num" aria-hidden="true">Q3</div>
+  <div class="q-body">
+    <div class="q-stem"><p>Which sequence is <em>not</em> equal to \(2^{-n}\) to first order in the exponent?</p></div>
+    <div class="q-opts" role="group" aria-label="Answers to question 3"><button type="button" class="opt" data-letter="A"><span class="opt-letter">A</span><span class="opt-text">\(n^{10}\,2^{-n}\)</span></button><button type="button" class="opt" data-letter="B"><span class="opt-letter">B</span><span class="opt-text">\((n+1)^{-5}\,2^{-n}\)</span></button><button type="button" class="opt" data-letter="C"><span class="opt-letter">C</span><span class="opt-text">\(2^{-n+\sqrt{n}}\)</span></button><button type="button" class="opt" data-letter="D"><span class="opt-letter">D</span><span class="opt-text">\(2^{-1.01\,n}\)</span></button></div>
+    <p class="q-feedback" aria-live="polite"></p>
+  </div>
+</li>
+<li class="q" id="q4" data-key="cbef4672" data-check="60d150ad">
+  <div class="q-num" aria-hidden="true">Q4</div>
+  <div class="q-body">
+    <div class="q-stem"><p>Let \(\rv{X}^n\sim\P^n\), and let \(\P\) be an interior point of \(E\). As \(n\to\infty\), the probability that the type \(\hat{\P}_{\rv{X}^n}\) falls in \(E\)</p></div>
+    <div class="q-opts" role="group" aria-label="Answers to question 4"><button type="button" class="opt" data-letter="A"><span class="opt-letter">A</span><span class="opt-text">tends to \(1\).</span></button><button type="button" class="opt" data-letter="B"><span class="opt-letter">B</span><span class="opt-text">tends to \(0\) exponentially fast.</span></button><button type="button" class="opt" data-letter="C"><span class="opt-letter">C</span><span class="opt-text">tends to \(\frac12\).</span></button><button type="button" class="opt" data-letter="D"><span class="opt-letter">D</span><span class="opt-text">tends to \(0\), but not exponentially fast.</span></button></div>
+    <p class="q-feedback" aria-live="polite"></p>
+  </div>
+</li>
+<li class="q" id="q5" data-key="9f566fcf" data-check="20de3ff3">
+  <div class="q-num" aria-hidden="true">Q5</div>
+  <div class="q-body">
+    <div class="q-stem"><p>On a binary alphabet, let \(E = \{\Q_0\}\) with \(\Q_0 = \bigl[\frac{1}{\sqrt2},1-\frac{1}{\sqrt2}\bigr]\), and let \(\P\) have full support. Then \(\P^n(\hat{\P}_{\rv{X}^n}\in E)\)</p></div>
+    <div class="q-opts" role="group" aria-label="Answers to question 5"><button type="button" class="opt" data-letter="A"><span class="opt-letter">A</span><span class="opt-text">is equal to \(2^{-nD(\Q_0\|\P)}\) to first order in the exponent.</span></button><button type="button" class="opt" data-letter="B"><span class="opt-letter">B</span><span class="opt-text">is equal to \(2^{-nD(\P\|\Q_0)}\) to first order in the exponent.</span></button><button type="button" class="opt" data-letter="C"><span class="opt-letter">C</span><span class="opt-text">is \(0\) for every \(n\), because \(\Q_0\) is not a type.</span></button><button type="button" class="opt" data-letter="D"><span class="opt-letter">D</span><span class="opt-text">tends to \(1\).</span></button></div>
+    <p class="q-feedback" aria-live="polite"></p>
+  </div>
+</li>
+<li class="q" id="q6" data-key="af20ff18" data-check="1dcd7458">
+  <div class="q-num" aria-hidden="true">Q6</div>
+  <div class="q-body">
+    <div class="q-stem"><p>The tilted distribution \(\Q_\lambda\) of \(\P\) for the function \(g\) is proportional to</p></div>
+    <div class="q-opts" role="group" aria-label="Answers to question 6"><button type="button" class="opt" data-letter="A"><span class="opt-letter">A</span><span class="opt-text">\(\P(a)\,2^{\lambda g(a)}\)</span></button><button type="button" class="opt" data-letter="B"><span class="opt-letter">B</span><span class="opt-text">\(\P(a)+\lambda g(a)\)</span></button><button type="button" class="opt" data-letter="C"><span class="opt-letter">C</span><span class="opt-text">\(\P(a)^{\lambda g(a)}\)</span></button><button type="button" class="opt" data-letter="D"><span class="opt-letter">D</span><span class="opt-text">\(g(a)\,2^{\lambda\P(a)}\)</span></button></div>
+    <p class="q-feedback" aria-live="polite"></p>
+  </div>
+</li>
+<li class="q" id="q7" data-key="8debfacc" data-check="ab887fe3">
+  <div class="q-num" aria-hidden="true">Q7</div>
+  <div class="q-body">
+    <div class="q-stem"><p>Let \(E = \{\Q:\ \EE_\Q[g(\rv{X})]\ge t\}\) with \(\EE_\P[g(\rv{X})]&lt;t&lt;\max_ag(a)\). The distribution \(\Q^*\) of \(E\) closest to \(\P\), in the sense of \(D(\Q\|\P)\), satisfies</p></div>
+    <div class="q-opts" role="group" aria-label="Answers to question 7"><button type="button" class="opt" data-letter="A"><span class="opt-letter">A</span><span class="opt-text">\(\EE_{\Q^*}[g(\rv{X})] = \max_ag(a)\).</span></button><button type="button" class="opt" data-letter="B"><span class="opt-letter">B</span><span class="opt-text">\(\EE_{\Q^*}[g(\rv{X})] = \EE_\P[g(\rv{X})]\).</span></button><button type="button" class="opt" data-letter="C"><span class="opt-letter">C</span><span class="opt-text">\(\EE_{\Q^*}[g(\rv{X})] &gt; t\).</span></button><button type="button" class="opt" data-letter="D"><span class="opt-letter">D</span><span class="opt-text">\(\EE_{\Q^*}[g(\rv{X})] = t\).</span></button></div>
+    <p class="q-feedback" aria-live="polite"></p>
+  </div>
+</li>
+<li class="q" id="q8" data-key="dddce743" data-check="a957580d">
+  <div class="q-num" aria-hidden="true">Q8</div>
+  <div class="q-body">
+    <div class="q-stem"><p>A fair die is thrown \(n\) times, with \(n\) large, and the average of the outcomes is at least \(4\). Given this event, the probability that the first throw was a six is close to</p></div>
+    <div class="q-opts" role="group" aria-label="Answers to question 8"><button type="button" class="opt" data-letter="A"><span class="opt-letter">A</span><span class="opt-text">\(\frac16\approx0.167\), since the throws are independent.</span></button><button type="button" class="opt" data-letter="B"><span class="opt-letter">B</span><span class="opt-text">\(0.247\), the probability of a six under the tilted distribution \(\Q^*\).</span></button><button type="button" class="opt" data-letter="C"><span class="opt-letter">C</span><span class="opt-text">\(\frac46\approx0.667\).</span></button><button type="button" class="opt" data-letter="D"><span class="opt-letter">D</span><span class="opt-text">\(1\).</span></button></div>
+    <p class="q-feedback" aria-live="polite"></p>
+  </div>
+</li>
+<li class="q" id="q9" data-key="c742d017" data-check="ea4358c6">
+  <div class="q-num" aria-hidden="true">Q9</div>
+  <div class="q-body">
+    <div class="q-stem"><p>A fair coin is thrown \(n\) times. With \(d(q\|p) := D(\Bern(q)\|\Bern(p))\), the exponent of the probability of at least \(75\%\) of heads is</p></div>
+    <div class="q-opts" role="group" aria-label="Answers to question 9"><button type="button" class="opt" data-letter="A"><span class="opt-letter">A</span><span class="opt-text">\(d(\frac12\|\frac34)\approx0.208\) bit.</span></button><button type="button" class="opt" data-letter="B"><span class="opt-letter">B</span><span class="opt-text">\(H_2(\frac34)\approx0.811\) bit.</span></button><button type="button" class="opt" data-letter="C"><span class="opt-letter">C</span><span class="opt-text">\(d(\frac34\|\frac12)\approx0.189\) bit.</span></button><button type="button" class="opt" data-letter="D"><span class="opt-letter">D</span><span class="opt-text">\(\frac34-\frac12 = 0.25\) bit.</span></button></div>
+    <p class="q-feedback" aria-live="polite"></p>
+  </div>
+</li>
+<li class="q" id="q10" data-key="a5b53541" data-check="42c6df0f">
+  <div class="q-num" aria-hidden="true">Q10</div>
+  <div class="q-body">
+    <div class="q-stem"><p>The Chernoff bound \(\P^n\bigl(\frac1n\sum_{i=1}^ng(\rv{X}_i)\ge t\bigr)\le2^{-n(\lambda t-\log Z(\lambda))}\) holds</p></div>
+    <div class="q-opts" role="group" aria-label="Answers to question 10"><button type="button" class="opt" data-letter="A"><span class="opt-letter">A</span><span class="opt-text">for large enough \(n\) only.</span></button><button type="button" class="opt" data-letter="B"><span class="opt-letter">B</span><span class="opt-text">for \(\lambda = \lambda^*\) only.</span></button><button type="button" class="opt" data-letter="C"><span class="opt-letter">C</span><span class="opt-text">for every \(n\) and every real \(\lambda\).</span></button><button type="button" class="opt" data-letter="D"><span class="opt-letter">D</span><span class="opt-text">for every \(n\) and every \(\lambda\ge0\).</span></button></div>
+    <p class="q-feedback" aria-live="polite"></p>
+  </div>
+</li>
+<li class="q" id="q11" data-key="d30f33f5" data-check="c2f41bcd">
+  <div class="q-num" aria-hidden="true">Q11</div>
+  <div class="q-body">
+    <div class="q-stem"><p>A test decides \(H_0\) if \(x^n\in\Dcal\). Its false alarm probability \(\alpha\) (decide \(H_1\) when \(H_0\) is true) is</p></div>
+    <div class="q-opts" role="group" aria-label="Answers to question 11"><button type="button" class="opt" data-letter="A"><span class="opt-letter">A</span><span class="opt-text">\(\P_0^n(\Dcal)\)</span></button><button type="button" class="opt" data-letter="B"><span class="opt-letter">B</span><span class="opt-text">\(\P_0^n(\Dcal^c)\)</span></button><button type="button" class="opt" data-letter="C"><span class="opt-letter">C</span><span class="opt-text">\(\P_1^n(\Dcal)\)</span></button><button type="button" class="opt" data-letter="D"><span class="opt-letter">D</span><span class="opt-text">\(\P_1^n(\Dcal^c)\)</span></button></div>
+    <p class="q-feedback" aria-live="polite"></p>
+  </div>
+</li>
+<li class="q" id="q12" data-key="6c3ee7b3" data-check="6bd5bac0">
+  <div class="q-num" aria-hidden="true">Q12</div>
+  <div class="q-body">
+    <div class="q-stem"><p>The normalized log-likelihood ratio \(\ell(x^n) = \frac1n\log\frac{\P_0^n(x^n)}{\P_1^n(x^n)}\) is equal to</p></div>
+    <div class="q-opts" role="group" aria-label="Answers to question 12"><button type="button" class="opt" data-letter="A"><span class="opt-letter">A</span><span class="opt-text">\(D(\hat{\P}_{x^n}\|\P_1)-D(\hat{\P}_{x^n}\|\P_0)\)</span></button><button type="button" class="opt" data-letter="B"><span class="opt-letter">B</span><span class="opt-text">\(D(\hat{\P}_{x^n}\|\P_0)-D(\hat{\P}_{x^n}\|\P_1)\)</span></button><button type="button" class="opt" data-letter="C"><span class="opt-letter">C</span><span class="opt-text">\(D(\P_0\|\P_1)\)</span></button><button type="button" class="opt" data-letter="D"><span class="opt-letter">D</span><span class="opt-text">\(D(\P_0\|\hat{\P}_{x^n})-D(\P_1\|\hat{\P}_{x^n})\)</span></button></div>
+    <p class="q-feedback" aria-live="polite"></p>
+  </div>
+</li>
+<li class="q" id="q13" data-key="d5a364c3" data-check="70b8ba01">
+  <div class="q-num" aria-hidden="true">Q13</div>
+  <div class="q-body">
+    <div class="q-stem"><p>A coin is fair, \(\P_0 = \Bern(\frac12)\), or biased, \(\P_1 = \Bern(\frac14)\) (\(1\) for heads). We observe \(3\) heads and \(2\) tails. How many bits of evidence for \(H_0\) is this, i.e., what is \(\log\frac{\P_0^5(x^5)}{\P_1^5(x^5)}\)? (\(\log\frac32\approx0.585\).)</p></div>
+    <div class="q-opts" role="group" aria-label="Answers to question 13"><button type="button" class="opt" data-letter="A"><span class="opt-letter">A</span><span class="opt-text">\(3\) bits</span></button><button type="button" class="opt" data-letter="B"><span class="opt-letter">B</span><span class="opt-text">\(1\) bit</span></button><button type="button" class="opt" data-letter="C"><span class="opt-letter">C</span><span class="opt-text">about \(1.83\) bits</span></button><button type="button" class="opt" data-letter="D"><span class="opt-letter">D</span><span class="opt-text">about \(-1.17\) bits</span></button></div>
+    <p class="q-feedback" aria-live="polite"></p>
+  </div>
+</li>
+<li class="q" id="q14" data-key="06aaffc3" data-check="ff1baddd">
+  <div class="q-num" aria-hidden="true">Q14</div>
+  <div class="q-body">
+    <div class="q-stem"><p>Among all tests, the likelihood ratio test \(\Dcal_\tau = \bigl\{x^n:\ \P_0^n(x^n) &gt; \tau\,\P_1^n(x^n)\bigr\}\) minimizes</p></div>
+    <div class="q-opts" role="group" aria-label="Answers to question 14"><button type="button" class="opt" data-letter="A"><span class="opt-letter">A</span><span class="opt-text">\(\alpha+\beta\), for every \(\tau\).</span></button><button type="button" class="opt" data-letter="B"><span class="opt-letter">B</span><span class="opt-text">\(\alpha\,\beta\).</span></button><button type="button" class="opt" data-letter="C"><span class="opt-letter">C</span><span class="opt-text">\(\max\{\alpha,\beta\}\).</span></button><button type="button" class="opt" data-letter="D"><span class="opt-letter">D</span><span class="opt-text">\(\alpha+\tau\,\beta\).</span></button></div>
+    <p class="q-feedback" aria-live="polite"></p>
+  </div>
+</li>
+<li class="q" id="q15" data-key="d8671c86" data-check="b605834c">
+  <div class="q-num" aria-hidden="true">Q15</div>
+  <div class="q-body">
+    <div class="q-stem"><p>The hypothesis \(H_0\) has the prior probability \(0.9\). The test with the smallest error probability decides \(H_0\) if</p></div>
+    <div class="q-opts" role="group" aria-label="Answers to question 15"><button type="button" class="opt" data-letter="A"><span class="opt-letter">A</span><span class="opt-text">\(\P_0^n(x^n) &gt; \P_1^n(x^n)\).</span></button><button type="button" class="opt" data-letter="B"><span class="opt-letter">B</span><span class="opt-text">\(\P_0^n(x^n) &gt; \frac19\,\P_1^n(x^n)\).</span></button><button type="button" class="opt" data-letter="C"><span class="opt-letter">C</span><span class="opt-text">\(\P_0^n(x^n) &gt; 9\,\P_1^n(x^n)\).</span></button><button type="button" class="opt" data-letter="D"><span class="opt-letter">D</span><span class="opt-text">\(\P_0^n(x^n) &gt; 0.9\).</span></button></div>
+    <p class="q-feedback" aria-live="polite"></p>
+  </div>
+</li>
+<li class="q" id="q16" data-key="de52b153" data-check="0c86bb55">
+  <div class="q-num" aria-hidden="true">Q16</div>
+  <div class="q-body">
+    <div class="q-stem"><p>A test has \(\alpha = 0.05\) and \(\beta = 0.2\). A likelihood ratio test for the same \(n\) has \(\alpha = 0.05\). Its missed detection probability \(\beta\) is</p></div>
+    <div class="q-opts" role="group" aria-label="Answers to question 16"><button type="button" class="opt" data-letter="A"><span class="opt-letter">A</span><span class="opt-text">at most \(0.2\).</span></button><button type="button" class="opt" data-letter="B"><span class="opt-letter">B</span><span class="opt-text">at least \(0.2\).</span></button><button type="button" class="opt" data-letter="C"><span class="opt-letter">C</span><span class="opt-text">exactly \(0.2\).</span></button><button type="button" class="opt" data-letter="D"><span class="opt-letter">D</span><span class="opt-text">not constrained by this information.</span></button></div>
+    <p class="q-feedback" aria-live="polite"></p>
+  </div>
+</li>
+<li class="q" id="q17" data-key="7405e46e" data-check="23598796">
+  <div class="q-num" aria-hidden="true">Q17</div>
+  <div class="q-body">
+    <div class="q-stem"><p>If the false alarm probability only has to satisfy \(\alpha_n\le\epsilon\), the smallest missed detection probability is, to first order in the exponent,</p></div>
+    <div class="q-opts" role="group" aria-label="Answers to question 17"><button type="button" class="opt" data-letter="A"><span class="opt-letter">A</span><span class="opt-text">\(2^{-nD(\P_1\|\P_0)}\)</span></button><button type="button" class="opt" data-letter="B"><span class="opt-letter">B</span><span class="opt-text">\(2^{-nC(\P_0,\P_1)}\)</span></button><button type="button" class="opt" data-letter="C"><span class="opt-letter">C</span><span class="opt-text">\(2^{-nD(\P_0\|\P_1)}\)</span></button><button type="button" class="opt" data-letter="D"><span class="opt-letter">D</span><span class="opt-text">\(2^{-nD(\P_0\|\P_1)/(1-\epsilon)}\)</span></button></div>
+    <p class="q-feedback" aria-live="polite"></p>
+  </div>
+</li>
+<li class="q" id="q18" data-key="1683aa15" data-check="4c8faaa3">
+  <div class="q-num" aria-hidden="true">Q18</div>
+  <div class="q-body">
+    <div class="q-stem"><p>For the coin, \(\P_0 = \Bern(\frac12)\) and \(\P_1 = \Bern(\frac14)\), we have \(D(\P_0\|\P_1)\approx0.208\) bit and \(C(\P_0,\P_1)\approx0.050\) bit. With \(\alpha\le0.1\), about how many throws give \(\beta\approx2^{-20}\approx10^{-6}\), to first order in the exponent?</p></div>
+    <div class="q-opts" role="group" aria-label="Answers to question 18"><button type="button" class="opt" data-letter="A"><span class="opt-letter">A</span><span class="opt-text">\(20\)</span></button><button type="button" class="opt" data-letter="B"><span class="opt-letter">B</span><span class="opt-text">\(96\)</span></button><button type="button" class="opt" data-letter="C"><span class="opt-letter">C</span><span class="opt-text">\(400\)</span></button><button type="button" class="opt" data-letter="D"><span class="opt-letter">D</span><span class="opt-text">\(10^6\)</span></button></div>
+    <p class="q-feedback" aria-live="polite"></p>
+  </div>
+</li>
+<li class="q" id="q19" data-key="8a89f42b" data-check="964e6bf9">
+  <div class="q-num" aria-hidden="true">Q19</div>
+  <div class="q-body">
+    <div class="q-stem"><p>In the Chernoff–Stein lemma, how does the exponent of \(\beta_n^*(\epsilon)\) depend on the level \(\epsilon\in(0,1)\)?</p></div>
+    <div class="q-opts" role="group" aria-label="Answers to question 19"><button type="button" class="opt" data-letter="A"><span class="opt-letter">A</span><span class="opt-text">It is \(D(\P_0\|\P_1)/(1-\epsilon)\).</span></button><button type="button" class="opt" data-letter="B"><span class="opt-letter">B</span><span class="opt-text">It is \(D(\P_0\|\P_1)\) for \(\epsilon&lt;\frac12\) only.</span></button><button type="button" class="opt" data-letter="C"><span class="opt-letter">C</span><span class="opt-text">It tends to infinity as \(\epsilon\to1\).</span></button><button type="button" class="opt" data-letter="D"><span class="opt-letter">D</span><span class="opt-text">It does not: it is \(D(\P_0\|\P_1)\) for every \(\epsilon\).</span></button></div>
+    <p class="q-feedback" aria-live="polite"></p>
+  </div>
+</li>
+<li class="q" id="q20" data-key="983e83fb" data-check="e7f13d54">
+  <div class="q-num" aria-hidden="true">Q20</div>
+  <div class="q-body">
+    <div class="q-stem"><p>Let \(\P_\lambda\propto\P_0^{1-\lambda}\P_1^{\lambda}\) with \(\lambda\in(0,1)\). The likelihood ratio tests with the thresholds \(2^{nt_\lambda}\) have the error exponents</p></div>
+    <div class="q-opts" role="group" aria-label="Answers to question 20"><button type="button" class="opt" data-letter="A"><span class="opt-letter">A</span><span class="opt-text">\(r_\alpha = D(\P_\lambda\|\P_0)\) and \(r_\beta = D(\P_\lambda\|\P_1)\).</span></button><button type="button" class="opt" data-letter="B"><span class="opt-letter">B</span><span class="opt-text">\(r_\alpha = D(\P_0\|\P_\lambda)\) and \(r_\beta = D(\P_1\|\P_\lambda)\).</span></button><button type="button" class="opt" data-letter="C"><span class="opt-letter">C</span><span class="opt-text">\(r_\alpha = r_\beta = D(\P_0\|\P_1)\).</span></button><button type="button" class="opt" data-letter="D"><span class="opt-letter">D</span><span class="opt-text">\(r_\alpha = \lambda\) and \(r_\beta = 1-\lambda\).</span></button></div>
+    <p class="q-feedback" aria-live="polite"></p>
+  </div>
+</li>
+<li class="q" id="q21" data-key="4c81bb0c" data-check="d7b0c400">
+  <div class="q-num" aria-hidden="true">Q21</div>
+  <div class="q-body">
+    <div class="q-stem"><p>The Chernoff information \(C(\P_0,\P_1)\) is</p></div>
+    <div class="q-opts" role="group" aria-label="Answers to question 21"><button type="button" class="opt" data-letter="A"><span class="opt-letter">A</span><span class="opt-text">the sum \(D(\P_0\|\P_1)+D(\P_1\|\P_0)\).</span></button><button type="button" class="opt" data-letter="B"><span class="opt-letter">B</span><span class="opt-text">the exponent of the missed detection probability when \(\alpha_n\le\epsilon\).</span></button><button type="button" class="opt" data-letter="C"><span class="opt-letter">C</span><span class="opt-text">the exponent of the Bayesian error probability for equal priors only.</span></button><button type="button" class="opt" data-letter="D"><span class="opt-letter">D</span><span class="opt-text">the exponent of the Bayesian error probability, for all positive priors.</span></button></div>
+    <p class="q-feedback" aria-live="polite"></p>
+  </div>
+</li>
+<li class="q" id="q22" data-key="2d8baa6e" data-check="21291162">
+  <div class="q-num" aria-hidden="true">Q22</div>
+  <div class="q-body">
+    <div class="q-stem"><p>Over the \(\mathrm{BSC}(p)\), \(p&lt;\frac12\), the error probability of the repetition code of length \(n\) with a majority vote has the exponent</p></div>
+    <div class="q-opts" role="group" aria-label="Answers to question 22"><button type="button" class="opt" data-letter="A"><span class="opt-letter">A</span><span class="opt-text">\(1-H_2(p)\).</span></button><button type="button" class="opt" data-letter="B"><span class="opt-letter">B</span><span class="opt-text">\(-\log\bigl(2\sqrt{p(1-p)}\bigr)\).</span></button><button type="button" class="opt" data-letter="C"><span class="opt-letter">C</span><span class="opt-text">\(D(\Bern(p)\|\Bern(1-p))\).</span></button><button type="button" class="opt" data-letter="D"><span class="opt-letter">D</span><span class="opt-text">\(H_2(p)\).</span></button></div>
+    <p class="q-feedback" aria-live="polite"></p>
+  </div>
+</li>
+  </ol>
+</section>
+<section class="block" id="exercises" aria-labelledby="exo-h">
+  <div class="block-head"><h2 id="exo-h">Exercises</h2><p class="block-sub">10 problems</p></div>
+  
+  <ol class="problems">
+<li class="problem" id="p1">
+  <h3 class="p-head"><span class="p-num">Problem 1</span> <span class="p-title">Large deviations of a coin</span></h3>
+  <div class="p-body"><p>Let \(\rv{X}^n\sim\Bern(p)^n\) with \(0&lt;p&lt;1\), let \(\rv{K} := \sum_{i=1}^n\rv{X}_i\) be the number of ones, and let \(p&lt;\theta&lt;1\). By Sanov’s theorem (or as in Problem 5 of Lecture 2), \(\PP(\rv{K}\ge n\theta)\doteq2^{-nd(\theta\|p)}\), where \(d(\theta\|p) := D(\Bern(\theta)\|\Bern(p))\).</p>
+<ul class="tex-list"><li>Recover this exponent with the tilted distribution of Section 6.2, for \(g(x) = x\): show that \(\Q_\lambda = \Bern(q_\lambda)\) with \(q_\lambda = \frac{p2^\lambda}{1-p+p2^\lambda}\), find \(\lambda^*\) such that \(q_{\lambda^*} = \theta\), and check that \(\lambda^*\theta-\log Z(\lambda^*) = d(\theta\|p)\).</li><li>For a fair coin, \(\theta = 0.6\) and \(n = 100\), a numerical computation gives \(\PP(\rv{K}\ge60) = 0.0284\). Compare with \(2^{-nd(\theta\|p)}\) and with the two bounds of Sanov’s theorem (item 1). What do you conclude?</li><li>The largest term of the sum is \(\PP(\rv{K} = 60) = 0.0108\). By Stirling’s formula, \(\PP(\rv{K} = n\theta)\approx\frac{2^{-nd(\theta\|p)}}{\sqrt{2\pi n\theta(1-\theta)}}\) when \(n\theta\) is an integer. Check it here, and explain why \(\PP(\rv{K}\ge n\theta)\) is of the order of \(\frac{1}{\sqrt{n}}2^{-nd(\theta\|p)}\). <em>Hint: compare the ratio of two consecutive terms with \(\rho := \frac{(1-\theta)p}{\theta(1-p)} &lt; 1\).</em></li></ul></div>
+</li>
+<li class="problem" id="p2">
+  <h3 class="p-head"><span class="p-num">Problem 2</span> <span class="p-title">Tilted distributions</span></h3>
+  <div class="p-body"><p>With the notation of Section 6.2, let \(g\) be a non-constant function, \(m(\lambda) := \EE_{\Q_\lambda}[g(\rv{X})]\) and \(v(\lambda) := \EE_{\Q_\lambda}\bigl[(g(\rv{X})-m(\lambda))^2\bigr]\) the mean and the variance of \(g\) under the tilted distribution.</p>
+<ul class="tex-list"><li>Show that \(\frac{\mathrm{d}}{\mathrm{d}\lambda}\log Z(\lambda) = m(\lambda)\) and \(m'(\lambda) = v(\lambda)\ln2 &gt; 0\). So \(m\) is increasing.</li><li>Deduce that \(\lambda\mapsto\lambda t-\log Z(\lambda)\) is concave, and maximal at the \(\lambda^*\) with \(m(\lambda^*) = t\).</li><li>Show that \(D(\Q_\lambda\|\P) = \lambda m(\lambda)-\log Z(\lambda)\) and that its derivative is \(\lambda m'(\lambda)\). How does the exponent of \(\PP\bigl(\frac1n\sum_ig(\rv{X}_i)\ge t\bigr)\) vary with \(t\in(\EE_\P[g(\rv{X})],g_{\max})\)?</li><li>Apply this to Section 6.6, where \(\P = \P_0\), \(g = \log\frac{\P_1}{\P_0}\) and \(\Q_\lambda = \P_\lambda\): show that, for \(\lambda\in(0,1)\), \(t_\lambda\) is decreasing, \(r_\alpha(\lambda) := D(\P_\lambda\|\P_0)\) is increasing and \(r_\beta(\lambda) := D(\P_\lambda\|\P_1)\) is decreasing.</li><li>Show that the slope of the trade-off curve is \(\frac{\mathrm{d}r_\beta}{\mathrm{d}r_\alpha} = -\frac{1-\lambda}{\lambda}\), and that the curve is convex.</li></ul></div>
+</li>
+<li class="problem" id="p3">
+  <h3 class="p-head"><span class="p-num">Problem 3</span> <span class="p-title">Chernoff bound and polynomial factors</span></h3>
+  <div class="p-body"><p>Let \(\rv{X}^n\sim\P^n\), and let \(g\), \(t\), \(\Q_\lambda\) and \(Z(\lambda)\) be as in Section 6.2.</p>
+<ul class="tex-list"><li>Show that, for every \(n\) and every \(\lambda\ge0\), \(\PP\bigl(\frac1n\sum_{i=1}^ng(\rv{X}_i)\ge t\bigr)\le2^{-n(\lambda t-\log Z(\lambda))}\). <em>Hint: apply Markov’s inequality to \(2^{\lambda\sum_ig(\rv{X}_i)}\).</em></li><li>Deduce that, if \(\EE_\P[g(\rv{X})]&lt;t&lt;g_{\max}\), then \(\PP\bigl(\frac1n\sum_ig(\rv{X}_i)\ge t\bigr)\le2^{-nD(\Q^*\|\P)}\) for every \(n\). Compare with the upper bound of Sanov’s theorem.</li><li>For the fair die and \(t = 4\), evaluate this bound and the upper bound of Sanov’s theorem for \(n = 100\), and compare with the exact value \(1.8\times10^{-3}\).</li><li>What is the exponent of the probability that the average of \(n\) throws of a fair die is at most \(3\)? That it is equal to \(6\)?</li></ul></div>
+</li>
+<li class="problem" id="p4">
+  <h3 class="p-head"><span class="p-num">Problem 4</span> <span class="p-title">Counting states</span> <span class="p-ref">CT 11.15</span></h3>
+  <div class="p-body"><p>Each of \(n\) atoms is, independently of the others, equally likely to be in each of six states \(s_1,\ldots,s_6\). We observe that the state \(s_1\) occurs at least twice as often as the state \(s_2\).</p>
+<ul class="tex-list"><li>Write this event as \(\{\hat{\P}_{\rv{X}^n}\in E\}\) with \(E = \{\Q:\ \EE_\Q[g(\rv{X})]\ge t\}\), and check that \(\EE_\P[g(\rv{X})]&lt;t&lt;g_{\max}\).</li><li>Find the probability of the event to first order in the exponent.</li><li>For large \(n\), what is the conditional distribution of the state of the first atom, given the event?</li></ul></div>
+</li>
+<li class="problem" id="p5">
+  <h3 class="p-head"><span class="p-num">Problem 5</span> <span class="p-title">Conditional limit theorem</span></h3>
+  <div class="p-body"><p>Let \(\EE_\P[g(\rv{X})]&lt;t&lt;g_{\max}\), and let \(E\), \(\Q^*\) and \(D^* := D(\Q^*\|\P)\) be as in Section 6.2. For \(\eta &gt; 0\), let \(B_\eta := \{\Q\in E:\ |\Q(a)-\Q^*(a)|\ge\eta\text{ for some }a\in\Xcal\}\), assumed non-empty.</p>
+<ul class="tex-list"><li>Show that \(\delta := \min_{\Q\in B_\eta}D(\Q\|\Q^*) &gt; 0\), and that \(D(\Q\|\P)\ge D^*+\delta\) for every \(\Q\in B_\eta\).</li><li>Show that \(\PP\bigl(\hat{\P}_{\rv{X}^n}\in B_\eta\cond\hat{\P}_{\rv{X}^n}\in E\bigr)\to0\) as \(n\to\infty\). <em>Hint: item 1 of Sanov’s theorem for \(B_\eta\), item 2 for \(E\).</em></li><li>Show that \(\PP(\rv{X}_1 = a\cond\hat{\P}_{\rv{X}^n}\in E) = \EE\bigl[\hat{\P}_{\rv{X}^n}(a)\cond\hat{\P}_{\rv{X}^n}\in E\bigr]\) for every \(a\).</li><li>Conclude that \(\PP(\rv{X}_1 = a\cond\hat{\P}_{\rv{X}^n}\in E)\to\Q^*(a)\).</li><li>A fair die is thrown \(1000\) times, and the average is at least \(4\). What is, approximately, the probability that the first throw was a six? That it was a one?</li></ul></div>
+</li>
+<li class="problem" id="p6">
+  <h3 class="p-head"><span class="p-num">Problem 6</span> <span class="p-title">Likelihood ratio tests for a coin</span></h3>
+  <div class="p-body"><p>Let \(\P_0 = \Bern(\frac12)\) (a fair coin) and \(\P_1 = \Bern(\frac14)\), where \(1\) stands for heads (H) and \(0\) for tails (T).</p>
+<ul class="tex-list"><li>For \(n = 2\), compute the likelihood ratio of each sequence, list the likelihood ratio tests \(\Dcal_\tau\), \(\tau &gt; 0\), and give their pairs \((\alpha,\beta)\).</li><li>The test “decide \(H_0\) if the two throws are equal” is \(\Dcal = \{\mathrm{HH},\mathrm{TT}\}\). Compute its \((\alpha,\beta)\) and check the inequality of the Neyman–Pearson lemma for \(\tau = \frac43\).</li><li><p>A <em>randomized test</em> decides \(H_0\) with a probability \(\varphi(x^n)\in[0,1]\), so that</p>
+<div class="math-display">\[\alpha = \sum_{x^n}\P_0^n(x^n)\bigl(1-\varphi(x^n)\bigr)
+        \qquad\text{and}\qquad
+        \beta = \sum_{x^n}\P_1^n(x^n)\,\varphi(x^n).\]</div>
+<p>Show that the inequality of the Neyman–Pearson lemma still holds. For \(n = 2\), find the smallest \(\beta\) of a randomized test with \(\alpha\le0.1\), and compare with deterministic tests.</p></li><li>For \(n = 20\), use the table of Section 6.4 to find the test with the smallest error probability when the coin is fair with the prior probability \(\pi_0 = 0.9\). Compare with the maximum-likelihood test and with the decision “fair” taken without any throw.</li></ul></div>
+</li>
+<li class="problem" id="p7">
+  <h3 class="p-head"><span class="p-num">Problem 7</span> <span class="p-title">Hypothesis testing with three letters</span> <span class="p-ref">CT 11.12</span></h3>
+  <div class="p-body"><p>Let \(\Xcal = \{-1,0,1\}\), \(\P_0 = \bigl[\frac12,\frac14,\frac14\bigr]\) and \(\P_1 = \bigl[\frac14,\frac14,\frac12\bigr]\) (probabilities of \(-1\), \(0\), \(1\)), and let \(\rv{X}^n\) be i.i.d. from one of them.</p>
+<ul class="tex-list"><li>Compute \(\ell(x^n)\) in terms of the numbers \(N_{-1}\) and \(N_1\) of letters \(-1\) and \(1\) in \(x^n\). Describe the likelihood ratio tests.</li><li>If the false alarm probability must stay below \(\frac12\), what is the best exponent of the missed detection probability?</li><li>Compute \(Z(\lambda)\), the Chernoff information \(C(\P_0,\P_1)\) and \(\P_{\lambda^*}\). Which test achieves it? About how many samples are needed for an error probability of \(10^{-6}\) with equal priors, to first order in the exponent?</li><li>For \(\lambda = \frac14\), \(\P_\lambda\approx[0.434,0.258,0.307]\). Compute the threshold \(t_\lambda\) and the two exponents, and compare with the previous items.</li></ul></div>
+</li>
+<li class="problem" id="p8">
+  <h3 class="p-head"><span class="p-num">Problem 8</span> <span class="p-title">Converse by data processing</span></h3>
+  <div class="p-body"><p>Let \(\Dcal\subseteq\Xcal^n\) be a test with the error probabilities \(\alpha\) and \(\beta\), and let \(d(q\|p)\) be the binary divergence.</p>
+<ul class="tex-list"><li>Show that \(d(1-\alpha\|\beta)\le nD(\P_0\|\P_1)\). <em>Hint: data processing inequality for the divergence, with the channel \(x^n\mapsto\ind{x^n\in\Dcal}\).</em></li><li><p>Deduce that</p>
+<div class="math-display">\[\log\frac1\beta\le\frac{nD(\P_0\|\P_1)+H_2(\alpha)}{1-\alpha},\]</div>
+<p>and that tests with \(\alpha_n\le\epsilon\) have \(\limsup_n-\frac1n\log\beta_n\le\frac{D(\P_0\|\P_1)}{1-\epsilon}\). Compare with the Chernoff–Stein lemma.</p></li><li>For \(\P_0 = \Bern(0.45)\), \(\P_1 = \Bern(0.5)\), \(\alpha\le10^{-2}\) and \(\beta\le10^{-30}\), give a lower bound on \(n\). Compare with the two numbers of Section 6.5.</li></ul></div>
+</li>
+<li class="problem" id="p9">
+  <h3 class="p-head"><span class="p-num">Problem 9</span> <span class="p-title">Repetition codes and the Chernoff information</span></h3>
+  <div class="p-body"><p>Over the \(\mathrm{BSC}(p)\), \(p&lt;\frac12\), the repetition code of odd length \(n\) sends \(0\cdots0\) or \(1\cdots1\) with equal probabilities (Lecture 5, Problem 1). The received bits are i.i.d. from \(\P_0 = \Bern(p)\) or \(\P_1 = \Bern(1-p)\).</p>
+<ul class="tex-list"><li>Show that the maximum-likelihood test is the majority vote.</li><li>Compute \(Z(\lambda)\), and show that \(C(\P_0,\P_1) = -\log\bigl(2\sqrt{p(1-p)}\bigr) = d(\frac12\|p)\). What is \(\P_{\lambda^*}\)?</li><li>Show that the error probability satisfies \(P_e(n)\le\frac12\bigl(2\sqrt{p(1-p)}\bigr)^n\) for every \(n\). <em>Hint: \(\min\{a,b\}\le\sqrt{ab}\) in the Neyman–Pearson lemma.</em></li><li>For \(p = 0.1\) and \(n = 23\), \(P_e(n) = 4.7\times10^{-7}\). Compare with this bound, with \(2^{-nC(\P_0,\P_1)}\) and with the bound \(2e^{-2n(\frac12-p)^2}\) of Lecture 5. Which exponents do they have?</li><li>What does Stein’s regime say for this pair of hypotheses?</li></ul></div>
+</li>
+<li class="problem" id="p10">
+  <h3 class="p-head"><span class="p-num">Problem 10</span> <span class="p-title">Testing without knowing the alternative</span></h3>
+  <div class="p-body"><p>Let \(\P_0\) be known, and consider the test of Hoeffding, with a parameter \(\eta &gt; 0\):</p>
+<div class="math-display">\[\Dcal := \bigl\{x^n:\ D(\hat{\P}_{x^n}\|\P_0) &lt; \eta\bigr\}.\]</div>
+<p>It decides \(H_0\) if the type is close to \(\P_0\), and does not use \(\P_1\).</p>
+<ul class="tex-list"><li>Show that \(\alpha(\Dcal)\le(n+1)^{M-1}2^{-n\eta}\).</li><li>Let \(\P_1\ne\P_0\) have full support. Show that \(\beta(\Dcal)\doteq2^{-nr_\beta}\) with \(r_\beta := \inf\{D(\Q\|\P_1):\ D(\Q\|\P_0) &lt; \eta\}\).</li><li><p>Let \(\lambda\in(0,1)\) and \(g := \log\frac{\P_1}{\P_0}\). Show that, for every \(\Q\in\Pcal(\Xcal)\),</p>
+<div class="math-display">\[(1-\lambda)D(\Q\|\P_0)+\lambda D(\Q\|\P_1) = D(\Q\|\P_\lambda)-\log Z(\lambda).\]</div>
+<p><em>Hint: write the tilting identity from \(\P_0\) and from \(\P_1\).</em></p></li><li>Assume \(\eta = D(\P_\lambda\|\P_0)\) for some \(\lambda\in(0,1)\). Deduce that \(r_\beta = D(\P_\lambda\|\P_1)\). What does it mean?</li><li>Show that, for \(\hat{\P}\) close to \(\P_0\), \(D(\hat{\P}\|\P_0)\approx\frac{\log e}{2}\sum_a\frac{(\hat{\P}(a)-\P_0(a))^2}{\P_0(a)}\). Which classical test is this?</li></ul></div>
+</li>
+  </ol>
+</section>
+<nav class="pager" aria-label="Other lectures"><a class="prev" href="lecture-5.html"><span class="dir">&larr; Lecture 5</span><span class="ttl">Channel coding</span></a></nav>
+</main></div>
+<footer class="site-footer" data-quiet>
+  <div class="wrap footer-grid">
+    <p class="footer-who">Elements of Information Theory &middot; 2026–2027<br><a href="https://l2s.centralesupelec.fr/u/yang-sheng/">Sheng Yang</a> &middot; CentraleSupélec &middot; <a href="mailto:sheng.yang@centralesupelec.fr">sheng.yang@centralesupelec.fr</a><br>Visits are counted anonymously, without cookies.</p>
+  </div>
+</footer>
+</div>
+</body>
+</html>
